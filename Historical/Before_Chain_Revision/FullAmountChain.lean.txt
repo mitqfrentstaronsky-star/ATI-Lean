@@ -1,0 +1,216 @@
+import ATI.Reconstruction.FirstOrderPolicy
+import Mathlib.Algebra.Order.Field.Basic
+
+/-! The full-amount dependency chain, layers 0–5.
+
+| Layer | Proposition | Status in this file |
+|---|---|---|
+| 0 | One actual history; accumulation is monotone (T15) | `ActualHistory` |
+| 1 | L-FFA: the factual full amount is unique | theorem |
+| 2 | L-REF: under any supposed means, "the full amount" refers to that one factual amount (D21: supposed developments have no factual amount of their own) | `RefersToActual`, a named condition; its justification is D21 |
+| 3 | D7: means are compared relative to one target | used in the contrapositive of layer 4 |
+| 4 | L-FFD: means invariance, for EVERY purpose | theorem from layer 2 |
+| 4' | Corollary: the estimate of a constant is the constant, E[F given m] = F | theorem from `PureQEvaluator` |
+| 5a | A common positive F cancels: ranking by M / F is ranking by E[M] | theorem |
+| 5b | Binary reading ("reaches F or not"): two self-consistent values of F on 6/9, so F would be settled only by the choice. Ratio reading: the self-consistent F is unique | theorems |
+| 5c | Peak test: an evaluation passes iff its undominated means are not exceeded by any represented means. The positive direction passes for every model; the reverse direction fails on 6/9. The test is order-level: any strictly increasing transform of M / F passes identically | theorems |
+| T19 → 5c | That T19's "peak" must be read through the 5c test at choice time | paper-level, see below |
+
+The final link, stated as a proof obligation rather than hidden in a
+definition. In one actual history the peak of a monotone accumulation is its
+final value (`actual_stages_below_final`), so "reach the actual peak" holds of
+every history whatever is selected (`actual_peak_always_reached`). Read only as
+a claim about the actual history, the target therefore excludes no means and
+fails D7-NV (the weak reading, already excluded in `NonVacuity`). The only
+non-vacuous content the target can have when the choice is made is the
+comparison among represented means; by D21 this is a comparison of
+representations, not of further actual histories. This file supplies the
+formal pieces; the inference from them to T19's reading is the paper's
+dilemma argument.
+
+Tests retained: station purpose (unique full amount, not compared by M), weak
+reading (means-indexed "full amount"), binary reading (two fixed points),
+ratio reading (invariant under every common positive F), reverse ratio
+(fails the peak test). No new axiom; no ArgMax premise. -/
+namespace ATI.Reconstruction.FullAmountChain
+open FirstOrderPolicy
+
+variable {Means : Type*} [Fintype Means] [DecidableEq Means]
+
+/-! ## Layers 0–1 -/
+
+/-- The one actual history, abstractly: accumulated M by stage, monotone (T15),
+with the end of the window. -/
+structure ActualHistory where
+  accumulated : ℕ → ℚ
+  freeze : ℕ
+  monotone : Monotone accumulated
+
+def factualFull (h : ActualHistory) : ℚ := h.accumulated h.freeze
+
+/-- L-FFA: the factual full amount is a function of the one actual history. -/
+theorem factual_full_unique (h : ActualHistory) (F F' : ℚ)
+    (hF : F = factualFull h) (hF' : F' = factualFull h) : F = F' :=
+  hF.trans hF'.symm
+
+theorem actual_stages_below_final (h : ActualHistory) (t : ℕ)
+    (ht : t ≤ h.freeze) : h.accumulated t ≤ factualFull h :=
+  h.monotone ht
+
+/-- In the actual history the peak is reached, whatever was selected. -/
+theorem actual_peak_always_reached (h : ActualHistory) :
+    h.accumulated h.freeze = factualFull h := rfl
+
+/-! ## Layers 2–4 -/
+
+/-- L-REF: a reading of "the full amount", possibly varying with the supposed
+means, refers to the factual full amount of the one actual history. -/
+def RefersToActual (h : ActualHistory) (R : Means → ℚ) : Prop :=
+  ∀ m, R m = factualFull h
+
+/-- L-FFD: means invariance. Holds for every purpose. -/
+theorem means_invariance {h : ActualHistory} {R : Means → ℚ}
+    (hR : RefersToActual h R) (a b : Means) : R a = R b :=
+  (hR a).trans (hR b).symm
+
+/-- Contrapositive form of layer 4: a reading that varies with the means does
+not refer to the one actual full amount, so the means are not being compared
+against one target (D7). -/
+theorem varying_reading_not_actual {h : ActualHistory} {R : Means → ℚ}
+    {a b : Means} (hab : R a ≠ R b) : ¬ RefersToActual h R :=
+  fun hR => hab (means_invariance hR a b)
+
+/-- Weak reading: each means' own estimate as its "full amount". -/
+theorem weak_reading_not_actual (V : PureQEvaluator) (h : ActualHistory) :
+    ¬ RefersToActual h (qhat V sixNineOutcomeModel) := by
+  intro hR
+  have e := means_invariance hR false true
+  obtain ⟨h6, h9⟩ := six_nine_conditional_values V
+  rw [h6, h9] at e
+  norm_num at e
+
+/-- Station test: both routes arrive, so a station-type evaluation ties them,
+although their M differs. A unique full amount does not by itself make a
+purpose compare by M. -/
+theorem station_ties_although_M_differs (V : PureQEvaluator) :
+    ((fun _ : Bool => True) false ↔ (fun _ : Bool => True) true) ∧
+      qhat V sixNineOutcomeModel false ≠ qhat V sixNineOutcomeModel true := by
+  obtain ⟨h6, h9⟩ := six_nine_conditional_values V
+  refine ⟨Iff.rfl, ?_⟩
+  rw [h6, h9]
+  norm_num
+
+/-! ## Layer 4': the estimate of a constant -/
+
+theorem sum_map_mul_const (F : ℚ) (ps : List ℚ) :
+    (ps.map (fun p => p * F)).sum = ps.sum * F := by
+  induction ps with
+  | nil => simp
+  | cons p rest ih =>
+      simp only [List.map_cons, List.sum_cons, ih]
+      ring
+
+theorem estimate_of_constant (V : PureQEvaluator) (F : ℚ) (ps : List ℚ)
+    (hsum : ps.sum = 1) : V.value (ps.map (fun p => (p, F))) = F := by
+  rw [pureQEvaluator_eq_expectation, List.map_map]
+  have hcomp : ((fun pair : ℚ × ℚ => pair.1 * pair.2) ∘ (fun p => (p, F))) =
+      (fun p => p * F) := by
+    funext p
+    rfl
+  rw [hcomp, sum_map_mul_const, hsum, one_mul]
+
+/-! ## Layer 5a: cancellation -/
+
+theorem ratio_ranking_eq_qhat_ranking (V : PureQEvaluator)
+    (B : OutcomeModel Means) {h : ActualHistory} {R : Means → ℚ}
+    (hR : RefersToActual h R) (hpos : 0 < factualFull h) (a b : Means) :
+    qhat V B a / R a < qhat V B b / R b ↔ qhat V B a < qhat V B b := by
+  rw [hR a, hR b]
+  exact div_lt_div_iff_of_pos_right hpos
+
+theorem six_nine_ratio_ranks_nine (V : PureQEvaluator) {h : ActualHistory}
+    {R : Bool → ℚ} (hR : RefersToActual h R) (hpos : 0 < factualFull h) :
+    qhat V sixNineOutcomeModel false / R false <
+      qhat V sixNineOutcomeModel true / R true := by
+  rw [ratio_ranking_eq_qhat_ranking V sixNineOutcomeModel hR hpos]
+  obtain ⟨h6, h9⟩ := six_nine_conditional_values V
+  rw [h6, h9]
+  norm_num
+
+/-! ## Layer 5b: binary versus ratio fixed points -/
+
+/-- Binary reading: a means advances the target iff it reaches F. -/
+def Reaches (F x : ℚ) : Prop := F ≤ x
+
+/-- F is self-consistent for the binary reading if some means with value F is
+undominated when the target is "reach F". -/
+def BinarySelfConsistent (q : Means → ℚ) (F : ℚ) : Prop :=
+  ∃ m, q m = F ∧ ∀ m', Reaches F (q m') → Reaches F (q m)
+
+theorem binary_two_fixed_points (V : PureQEvaluator) :
+    BinarySelfConsistent (qhat V sixNineOutcomeModel) 6 ∧
+      BinarySelfConsistent (qhat V sixNineOutcomeModel) 9 := by
+  obtain ⟨h6, h9⟩ := six_nine_conditional_values V
+  exact ⟨⟨false, h6, fun _ _ => le_of_eq h6.symm⟩,
+    ⟨true, h9, fun _ _ => le_of_eq h9.symm⟩⟩
+
+/-- Ratio reading: some means with value F is undominated in realized fraction
+of F. -/
+def RatioSelfConsistent (q : Means → ℚ) (F : ℚ) : Prop :=
+  0 < F ∧ ∃ m, q m = F ∧ ∀ m', q m' / F ≤ q m / F
+
+theorem ratio_self_consistent_unique {q : Means → ℚ} {F F' : ℚ}
+    (h : RatioSelfConsistent q F) (h' : RatioSelfConsistent q F') :
+    F = F' := by
+  obtain ⟨hF, m, hm, hopt⟩ := h
+  obtain ⟨hF', m', hm', hopt'⟩ := h'
+  have h1 : q m' ≤ q m := (div_le_div_iff_of_pos_right hF).mp (hopt m')
+  have h2 : q m ≤ q m' := (div_le_div_iff_of_pos_right hF').mp (hopt' m)
+  rw [← hm, ← hm']
+  exact le_antisymm h2 h1
+
+theorem six_not_ratio_self_consistent (V : PureQEvaluator) :
+    ¬ RatioSelfConsistent (qhat V sixNineOutcomeModel) 6 := by
+  rintro ⟨_, m, hm, hopt⟩
+  obtain ⟨h6, h9⟩ := six_nine_conditional_values V
+  cases m with
+  | false =>
+      have bad := hopt true
+      rw [h6, h9] at bad
+      norm_num at bad
+  | true =>
+      rw [h9] at hm
+      norm_num at hm
+
+/-! ## Layer 5c: the peak test (order level) -/
+
+/-- An order passes the peak test if every undominated represented means is
+exceeded by no represented means. -/
+def PassesPeakTest (q : Means → ℚ) (better : Means → Means → Prop) : Prop :=
+  ∀ m, (∀ m', ¬ better m' m) → ∀ m', q m' ≤ q m
+
+/-- The positive direction passes for every model. -/
+theorem positive_passes_peak_test (q : Means → ℚ) :
+    PassesPeakTest q (fun a b => q b < q a) := by
+  intro m undominated m'
+  exact le_of_not_gt (undominated m')
+
+/-- The reverse direction fails on 6/9: 6 is undominated but exceeded by 9. -/
+theorem reverse_fails_peak_test (V : PureQEvaluator) :
+    ¬ PassesPeakTest (qhat V sixNineOutcomeModel)
+      (fun a b => qhat V sixNineOutcomeModel a < qhat V sixNineOutcomeModel b) := by
+  intro pass
+  obtain ⟨h6, h9⟩ := six_nine_conditional_values V
+  have undominated : ∀ m', ¬ (qhat V sixNineOutcomeModel m' <
+      qhat V sixNineOutcomeModel false) := by
+    intro m'
+    cases m' with
+    | false => exact lt_irrefl _
+    | true =>
+        rw [h6, h9]
+        norm_num
+  have bad := pass false undominated true
+  rw [h6, h9] at bad
+  norm_num at bad
+
+end ATI.Reconstruction.FullAmountChain

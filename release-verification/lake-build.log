@@ -1,0 +1,1072 @@
+✔ [743/969] Built ATI.PaperI.History (349ms)
+✔ [744/969] Built ATI.Purpose (369ms)
+✔ [745/969] Built ATI.Reconstruction.Normative (332ms)
+✔ [746/969] Built ATI.Reconstruction.ModelToken (305ms)
+✔ [747/969] Built ATI.Reconstruction.TemporalFact (301ms)
+✔ [898/1020] Built ATI.PaperI.Mereology (385ms)
+✔ [899/1020] Built ATI.Magnitude (461ms)
+✔ [900/1020] Built ATI.Interaction (434ms)
+✔ [901/1020] Built ATI.Reconstruction.SubjectiveEvaluation (407ms)
+✔ [1002/1119] Built ATI.Reconstruction.PredictionCut (326ms)
+✔ [1003/1119] Built ATI.Reflection (406ms)
+✔ [1004/1119] Built ATI.Reconstruction.SelfClosure (353ms)
+✔ [1006/1155] Built ATI.PaperI.Causality (445ms)
+✔ [1007/1155] Built ATI.PaperI.SystemBoundary (436ms)
+✔ [1008/1155] Built ATI.Dominance (416ms)
+✔ [1009/1155] Built ATI.Quantity (406ms)
+✔ [1010/1155] Built ATI.Coverage (404ms)
+✔ [1011/1155] Built ATI.PaperI.NullEquivalence (432ms)
+✔ [1012/1155] Built ATI.Reconstruction.PurposeStructure (482ms)
+✔ [1049/1157] Built ATI.PaperI.FiniteMeasure (492ms)
+✔ [1050/1157] Built ATI.Reconstruction.FullInformationAudit (485ms)
+✔ [1051/1157] Built ATI.Reconstruction.SelfPrediction (332ms)
+✔ [1053/1261] Built ATI.Reconstruction.PhenomenalHistory (519ms)
+✔ [1160/1444] Built ATI.Reconstruction.InformationConvergence (641ms)
+✔ [1161/1444] Built ATI.Reconstruction.PurposeFunctionalRole (361ms)
+✔ [1162/1444] Built ATI.Reconstruction.FrontierSafeProspectiveEvaluation (419ms)
+⚠ [1345/1599] Built ATI.TargetHistory (404ms)
+warning: ATI/TargetHistory.lean:85:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: ATI/TargetHistory.lean:90:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+✔ [1346/1599] Built ATI.Reconstruction.TerminalDecision (349ms)
+✔ [1347/1599] Built ATI.Reconstruction.PurposeSelfReference (365ms)
+✔ [1348/1599] Built ATI.Reconstruction.DecisionTimePossibility (387ms)
+✔ [1349/1599] Built ATI.Reconstruction.NoExtraOutcomeOntology (355ms)
+✔ [1505/1809] Built ATI.Calling (374ms)
+✔ [1506/1809] Built ATI.Reconstruction.WindowCoverage (344ms)
+✔ [1507/1809] Built ATI.Reconstruction.HistoricalFrontier (529ms)
+⚠ [1508/1809] Built ATI.Reconstruction.WeightNormalization (360ms)
+warning: ATI/Reconstruction/WeightNormalization.lean:43:10: This simp argument is unused:
+  Nat.mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Nat.mul_comm, Nat.mul_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: ATI/Reconstruction/WeightNormalization.lean:45:10: This simp argument is unused:
+  Nat.mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Nat.mul_comm, Nat.mul_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [1759/1882] Built ATI.Reconstruction.FaithfulPursuit (370ms)
+✔ [1760/1882] Built ATI.RootCoverage (341ms)
+✔ [1761/1882] Built ATI.Reconstruction.Facts (346ms)
+✔ [1762/1882] Built ATI.Reconstruction.GoalProgress (393ms)
+✔ [1763/1882] Built ATI.Reconstruction.PStarFrontierEndpoint (365ms)
+⚠ [1764/1882] Built ATI.Reconstruction.EvidenceUpdate (336ms)
+warning: ATI/Reconstruction/EvidenceUpdate.lean:28:19: This simp argument is unused:
+  Nat.mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [posterior, Nat.mul_comm, Nat.mul_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [1765/1882] Built ATI.Reconstruction.ReachabilityTruth (401ms)
+✔ [1766/1882] Built ATI.Reconstruction.SameDomainPurposeBridge (392ms)
+✔ [1767/1882] Built ATI.Reconstruction.FrontierNonAnticipation (319ms)
+✔ [1768/1884] Built ATI.FiniteClosure (290ms)
+✔ [1769/1884] Built ATI.Reconstruction.ObjectiveAlignment (296ms)
+✔ [1770/1884] Built ATI.Reconstruction.T19SimulationCalibration (326ms)
+✔ [1771/1884] Built ATI.Reconstruction.UniqueClosure (329ms)
+✔ [1772/1885] Built ATI.Reconstruction.D16 (441ms)
+✔ [1773/1885] Built ATI.Reconstruction.PurposeLifecycle (434ms)
+⚠ [1774/1885] Built ATI.Reconstruction.FrontierSafeCertificate (401ms)
+warning: ATI/Reconstruction/FrontierSafeCertificate.lean:116:29: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [CertificateUnresolved, hc] at h
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+✔ [1777/2033] Built ATI.Reconstruction.PStarFactQuantity (280ms)
+✔ [1778/2033] Built ATI.Reconstruction.BeliefModel (276ms)
+✔ [1779/2033] Built ATI.Reconstruction.PStarFrontierModel (305ms)
+✔ [1929/2241] Built ATI.Models (394ms)
+✔ [1930/2241] Built ATI.Reconstruction.Achievement (302ms)
+✔ [2136/2245] Built ATI.Reconstruction.FactualPurposeQuantity (401ms)
+✔ [2137/2245] Built ATI.Reconstruction.Models (390ms)
+✔ [2138/2245] Built ATI.Reconstruction.AchievementModels (312ms)
+⚠ [2139/2245] Built ATI.Reconstruction.ConservativeReflection (590ms)
+warning: ATI/Reconstruction/ConservativeReflection.lean:219:55: This simp argument is unused:
+  Nat.add_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [branchAmount]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [2141/2245] Built ATI.Reconstruction.Lifecycle (374ms)
+✔ [2142/2245] Built ATI.Reconstruction.SimulationSufficiencyAudit (325ms)
+✔ [2143/2245] Built ATI.Reconstruction.HistoricalRoots (304ms)
+⚠ [2144/2245] Built ATI.Reconstruction.NineSixDecisionTest (483ms)
+warning: ATI/Reconstruction/NineSixDecisionTest.lean:158:4: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [closureRepresentation, fixedTarget, amount, closureDone, requiredEvent, GoalProgress.full,
+    PaperI.FiniteMeasure.amount, closureEvents, Models.natCarrier, Magnitude.total] at full
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: ATI/Reconstruction/NineSixDecisionTest.lean:243:20: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [fixedTarget, amount] at h
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: ATI/Reconstruction/NineSixDecisionTest.lean:247:10: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [nineEventDone] at eventSix
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: ATI/Reconstruction/NineSixDecisionTest.lean:238:10: This simp argument is unused:
+  nineEventEnumeration
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [fixedTarget, amount, nineEventDone, nineEventRequired]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [2145/2245] Built ATI.PaperI.ReaderIntegrated (787ms)
+warning: ATI/PaperI/ReaderIntegrated.lean:267:2: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [hempty] at hmem
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: ATI/PaperI/ReaderIntegrated.lean:387:2: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: ATI/PaperI/ReaderIntegrated.lean:639:2: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp at h
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: ATI/PaperI/ReaderIntegrated.lean:852:10: Local variable 'middle' resembles constructor 'ATI.PaperI.ReaderIntegrated.ChainVertex.middle' - write '.middle' (with a dot) or 'ATI.PaperI.ReaderIntegrated.ChainVertex.middle' to use the constructor.
+
+Note: This linter can be disabled with `set_option linter.constructorNameAsVariable false`
+✔ [2146/2245] Built ATI.Reconstruction.HistoricalRootsModels (305ms)
+✔ [2147/2245] Built ATI.Reconstruction.FiniteClosureContent (306ms)
+✔ [2148/2245] Built ATI.Reconstruction.FiniteResolution (289ms)
+✔ [2149/2245] Built ATI.PaperI.ManifestationChain (702ms)
+✔ [2150/2245] Built ATI.PaperI.NetworkCuts (618ms)
+✔ [2151/2245] Built ATI.Reconstruction.ProspectiveChoice (525ms)
+✔ [2152/2245] Built ATI.PaperI.NetworkRounds (860ms)
+✔ [2153/2245] Built ATI.Reconstruction.FiniteClosureModels (668ms)
+✔ [2154/2245] Built ATI.Reconstruction.HistoricalClosure (631ms)
+✔ [2155/2245] Built ATI.Reconstruction.ProspectivePhysicalM (599ms)
+✔ [2156/2245] Built ATI.Reconstruction.PhysicalQuantityBridge (709ms)
+⚠ [2157/2245] Built ATI.Reconstruction.ATISurfaceInvariance (2.4s)
+warning: ATI/Reconstruction/ATISurfaceInvariance.lean: imports `Mathlib.Data.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ATI/Reconstruction/ATISurfaceInvariance.lean: imports `Mathlib.Algebra.BigOperators.Group.Finset.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ATI/Reconstruction/ATISurfaceInvariance.lean:1:0: 'Mathlib.Data.Real.Basic' has been deprecated: please replace this import by
+
+import Mathlib.Basic.Real.Basic
+✔ [2158/2245] Built ATI.Reconstruction.PStarRealization (768ms)
+✔ [2159/2245] Built ATI.Reconstruction.NineSixCognition (779ms)
+⚠ [2160/2245] Built ATI.Reconstruction.FiniteProbabilityQ (4.6s)
+warning: ATI/Reconstruction/FiniteProbabilityQ.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2161/2245] Built ATI.Reconstruction.ATIFiniteFrontier (3.9s)
+warning: ATI/Reconstruction/ATIFiniteFrontier.lean: imports `Mathlib.Data.Rat.BigOperators` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ATI/Reconstruction/ATIFiniteFrontier.lean: imports `Mathlib.Data.Set.Finite.Lattice` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ATI/Reconstruction/ATIFiniteFrontier.lean: imports `Mathlib.Data.Set.Finite.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ATI/Reconstruction/ATIFiniteFrontier.lean: imports `Mathlib.Data.Fintype.Pigeonhole` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ATI/Reconstruction/ATIFiniteFrontier.lean: imports `Mathlib.Order.Interval.Finset.Nat` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ATI/Reconstruction/ATIFiniteFrontier.lean: imports `Mathlib.Algebra.Order.Ring.Abs` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ATI/Reconstruction/ATIFiniteFrontier.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ATI/Reconstruction/ATIFiniteFrontier.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ATI/Reconstruction/ATIFiniteFrontier.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ATI/Reconstruction/ATIFiniteFrontier.lean: imports `Mathlib.Tactic.IntervalCases` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ATI/Reconstruction/ATIFiniteFrontier.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [2162/2245] Built ATI.PaperI.NetworkHistory (906ms)
+⚠ [2163/2245] Built ATI.Reconstruction.PexCountermodel (4.1s)
+warning: ATI/Reconstruction/PexCountermodel.lean: imports `Mathlib.Algebra.Order.Field.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ATI/Reconstruction/PexCountermodel.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2164/2245] Built ATI.Reconstruction.ATIReflectionTower (3.9s)
+warning: ATI/Reconstruction/ATIReflectionTower.lean: imports `Mathlib.Data.Rat.BigOperators` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ATI/Reconstruction/ATIReflectionTower.lean: imports `Mathlib.Data.Set.Finite.Lattice` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ATI/Reconstruction/ATIReflectionTower.lean: imports `Mathlib.Data.Set.Finite.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ATI/Reconstruction/ATIReflectionTower.lean: imports `Mathlib.Data.Fintype.Pigeonhole` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ATI/Reconstruction/ATIReflectionTower.lean: imports `Mathlib.Order.Interval.Finset.Nat` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ATI/Reconstruction/ATIReflectionTower.lean: imports `Mathlib.Algebra.Order.Ring.Abs` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ATI/Reconstruction/ATIReflectionTower.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ATI/Reconstruction/ATIReflectionTower.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ATI/Reconstruction/ATIReflectionTower.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ATI/Reconstruction/ATIReflectionTower.lean: imports `Mathlib.Tactic.IntervalCases` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ATI/Reconstruction/ATIReflectionTower.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2165/2245] Built ATI.Reconstruction.ATICompletionContent (3.0s)
+warning: ATI/Reconstruction/ATICompletionContent.lean: imports `Mathlib.Data.Rat.BigOperators` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ATI/Reconstruction/ATICompletionContent.lean: imports `Mathlib.Data.Set.Finite.Lattice` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ATI/Reconstruction/ATICompletionContent.lean: imports `Mathlib.Data.Set.Finite.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ATI/Reconstruction/ATICompletionContent.lean: imports `Mathlib.Data.Fintype.Pigeonhole` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ATI/Reconstruction/ATICompletionContent.lean: imports `Mathlib.Order.Interval.Finset.Nat` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ATI/Reconstruction/ATICompletionContent.lean: imports `Mathlib.Algebra.Order.Ring.Abs` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ATI/Reconstruction/ATICompletionContent.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ATI/Reconstruction/ATICompletionContent.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ATI/Reconstruction/ATICompletionContent.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ATI/Reconstruction/ATICompletionContent.lean: imports `Mathlib.Tactic.IntervalCases` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ATI/Reconstruction/ATICompletionContent.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ATI/Reconstruction/ATICompletionContent.lean:80:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: ATI/Reconstruction/ATICompletionContent.lean:94:48: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+✔ [2166/2245] Built ATI.Reconstruction.D16WindowCoverage (482ms)
+✔ [2167/2245] Built ATI.Reconstruction.SelfChoiceBelief (670ms)
+⚠ [2168/2245] Built ATI.Reconstruction.ATILMCAdditive (4.1s)
+warning: ATI/Reconstruction/ATILMCAdditive.lean: imports `Mathlib.LinearAlgebra.Pi` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ATI/Reconstruction/ATILMCAdditive.lean: imports `Mathlib.LinearAlgebra.StdBasis` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ATI/Reconstruction/ATILMCAdditive.lean: imports `Mathlib.Algebra.BigOperators.Field` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [2169/2245] Built ATI.PaperI (290ms)
+✔ [2170/2245] Built ATI.Reconstruction.ContentReflection (406ms)
+⚠ [2171/2245] Built ATI.Reconstruction.ATIFrontierLaw (4.2s)
+warning: ATI/Reconstruction/ATIFrontierLaw.lean: imports `Mathlib.Data.Rat.BigOperators` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ATI/Reconstruction/ATIFrontierLaw.lean: imports `Mathlib.Data.Set.Finite.Lattice` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ATI/Reconstruction/ATIFrontierLaw.lean: imports `Mathlib.Data.Set.Finite.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ATI/Reconstruction/ATIFrontierLaw.lean: imports `Mathlib.Data.Fintype.Pigeonhole` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ATI/Reconstruction/ATIFrontierLaw.lean: imports `Mathlib.Order.Interval.Finset.Nat` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ATI/Reconstruction/ATIFrontierLaw.lean: imports `Mathlib.Algebra.Order.Ring.Abs` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ATI/Reconstruction/ATIFrontierLaw.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ATI/Reconstruction/ATIFrontierLaw.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ATI/Reconstruction/ATIFrontierLaw.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ATI/Reconstruction/ATIFrontierLaw.lean: imports `Mathlib.Tactic.IntervalCases` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ATI/Reconstruction/ATIFrontierLaw.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [2172/2245] Built ATI.Partitions.PaperIFoundation (263ms)
+⚠ [2173/2245] Built ATI.Reconstruction.ATIEbitForm (3.5s)
+warning: ATI/Reconstruction/ATIEbitForm.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Base` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ATI/Reconstruction/ATIEbitForm.lean: imports `Mathlib.Algebra.Order.Round` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ATI/Reconstruction/ATIEbitForm.lean: imports `Mathlib.Data.Finset.Prod` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ATI/Reconstruction/ATIEbitForm.lean: imports `Mathlib.Data.Set.Finite.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ATI/Reconstruction/ATIEbitForm.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ATI/Reconstruction/ATIEbitForm.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ATI/Reconstruction/ATIEbitForm.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ATI/Reconstruction/ATIEbitForm.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [2174/2245] Built ATI.Reconstruction.T19 (340ms)
+✔ [2175/2245] Built ATI.Reconstruction.SEPProspectiveJudgment (310ms)
+✔ [2176/2245] Built ATI.Reconstruction.NormativePurpose (335ms)
+⚠ [2177/2245] Built ATI.Reconstruction.ATIEventPairing (3.6s)
+warning: ATI/Reconstruction/ATIEventPairing.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Base` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ATI/Reconstruction/ATIEventPairing.lean: imports `Mathlib.Algebra.Order.Round` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ATI/Reconstruction/ATIEventPairing.lean: imports `Mathlib.Data.Finset.Prod` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ATI/Reconstruction/ATIEventPairing.lean: imports `Mathlib.Data.Set.Finite.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ATI/Reconstruction/ATIEventPairing.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ATI/Reconstruction/ATIEventPairing.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ATI/Reconstruction/ATIEventPairing.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ATI/Reconstruction/ATIEventPairing.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [2178/2245] Built ATI.Reconstruction.T19Cases (246ms)
+✔ [2179/2245] Built ATI.Reconstruction.DirectGeneration (274ms)
+✔ [2180/2245] Built ATI.Reconstruction.ClosureDichotomy (322ms)
+✔ [2181/2245] Built ATI.Reconstruction.ProspectivePStar (1.3s)
+✔ [2182/2245] Built ATI.Reconstruction.FixedPoint (346ms)
+⚠ [2183/2245] Built ATI.Reconstruction.ATIRatchetFinite (1.6s)
+warning: ATI/Reconstruction/ATIRatchetFinite.lean: imports `Mathlib.Data.Set.Finite.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ATI/Reconstruction/ATIRatchetFinite.lean: imports `Mathlib.Data.Set.Finite.Lattice` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ATI/Reconstruction/ATIRatchetFinite.lean:174:8: Variable name `d` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _d
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [2184/2245] Built ATI.Reconstruction.FixedPointModels (239ms)
+✔ [2185/2245] Built ATI.Reconstruction.ContentConvergence (276ms)
+✔ [2186/2245] Built ATI.Reconstruction.IntegrationAudit (260ms)
+⚠ [2187/2245] Built ATI.Reconstruction.LifecycleModel (280ms)
+warning: ATI/Reconstruction/LifecycleModel.lean:34:0: Definition `laws` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+✔ [2188/2245] Built ATI.Reconstruction.StandingNorms (324ms)
+⚠ [2189/2245] Built ATI.Reconstruction.ATIPolicyFinite (1.9s)
+warning: ATI/Reconstruction/ATIPolicyFinite.lean: imports `Mathlib.Data.Set.Finite.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2190/2245] Built ATI.Reconstruction.ReflectionMeans (1.3s)
+warning: ATI/Reconstruction/ReflectionMeans.lean:44:0: Definition `actualModeledCut` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+⚠ [2191/2245] Built ATI.Reconstruction.StandingRecurrenceModel (288ms)
+warning: ATI/Reconstruction/StandingRecurrenceModel.lean:30:0: Definition `laws` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: ATI/Reconstruction/StandingRecurrenceModel.lean:33:81: This simp argument is unused:
+  condition
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [timeline, birth]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: ATI/Reconstruction/StandingRecurrenceModel.lean:54:59: This simp argument is unused:
+  timeline
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [birth, condition]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: ATI/Reconstruction/StandingRecurrenceModel.lean:54:69: This simp argument is unused:
+  birth
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [timeline, condition]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: ATI/Reconstruction/StandingRecurrenceModel.lean:70:59: This simp argument is unused:
+  timeline
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [birth, condition]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: ATI/Reconstruction/StandingRecurrenceModel.lean:70:69: This simp argument is unused:
+  birth
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [timeline, condition]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: ATI/Reconstruction/StandingRecurrenceModel.lean:71:53: This simp argument is unused:
+  timeline
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [birth, condition]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: ATI/Reconstruction/StandingRecurrenceModel.lean:71:63: This simp argument is unused:
+  birth
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [timeline, condition]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: ATI/Reconstruction/StandingRecurrenceModel.lean:72:38: This simp argument is unused:
+  timeline
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [birth, condition]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: ATI/Reconstruction/StandingRecurrenceModel.lean:72:48: This simp argument is unused:
+  birth
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [timeline, condition]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: ATI/Reconstruction/StandingRecurrenceModel.lean:73:38: This simp argument is unused:
+  timeline
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [birth, condition]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: ATI/Reconstruction/StandingRecurrenceModel.lean:73:48: This simp argument is unused:
+  birth
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [timeline, condition]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: ATI/Reconstruction/StandingRecurrenceModel.lean:78:40: This simp argument is unused:
+  condition
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [timeline, birth]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: ATI/Reconstruction/StandingRecurrenceModel.lean:78:71: This simp argument is unused:
+  birth
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [timeline, condition]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: ATI/Reconstruction/StandingRecurrenceModel.lean:78:78: This simp argument is unused:
+  condition
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [timeline, birth]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [2192/2245] Built ATI.Reconstruction.StandingModel (341ms)
+warning: ATI/Reconstruction/StandingModel.lean:34:0: Definition `laws` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+✔ [2193/2245] Built ATI.Reconstruction.PurposeT19 (354ms)
+✔ [2194/2245] Built ATI.Partitions.PaperIIFactual (220ms)
+✔ [2195/2245] Built ATI.Reconstruction.TargetContentAudit (258ms)
+⚠ [2196/2245] Built ATI.Reconstruction.PurposeModel (270ms)
+warning: ATI/Reconstruction/PurposeModel.lean:39:0: Definition `positive` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+✔ [2197/2245] Built ATI.Reconstruction.NineSixT19Source (298ms)
+✔ [2198/2245] Built ATI.Reconstruction.BeliefReasoning (308ms)
+✔ [2199/2245] Built ATI.Reconstruction.PurposeSelfReferenceModel (264ms)
+✔ [2200/2245] Built ATI.Reconstruction.GeneratedPStarClosure (493ms)
+✔ [2201/2245] Built ATI.Reconstruction.D7Action (361ms)
+✔ [2202/2245] Built ATI.Reconstruction.SEChangeable (307ms)
+✔ [2203/2245] Built ATI.Reconstruction.PurposeMeaningAudit (339ms)
+✔ [2204/2245] Built ATI.Reconstruction.ChoiceFeedbackAudit (368ms)
+✔ [2205/2245] Built ATI.Reconstruction.FixedPurposeSemantics (418ms)
+✔ [2206/2245] Built ATI.Reconstruction.PurposeDirectedSelection (404ms)
+✔ [2207/2245] Built ATI.Reconstruction.WeakDominanceFoundation (387ms)
+✔ [2208/2245] Built ATI.Reconstruction.ReflectionCertificates (1.2s)
+✔ [2209/2245] Built ATI.Reconstruction.ReflectionFrontierBridge (1.2s)
+✔ [2210/2245] Built ATI.Reconstruction.ProspectiveDominance (468ms)
+✔ [2211/2245] Built ATI.Reconstruction.PreChoiceMechanism (298ms)
+⚠ [2212/2245] Built ATI.Reconstruction.RootUpdateProspective (359ms)
+warning: ATI/Reconstruction/RootUpdateProspective.lean:27:0: Definition `RootUpdate.ofT19Result` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: ATI/Reconstruction/RootUpdateProspective.lean:133:0: Definition `compatibleStableUpdate` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+✔ [2213/2245] Built ATI.Reconstruction.FactResponsiveProspective (296ms)
+✔ [2214/2245] Built ATI.Reconstruction.WeakDominanceRegression (286ms)
+✔ [2215/2245] Built ATI.Reconstruction.PStarCompatibleModel (386ms)
+✔ [2216/2245] Built ATI.Reconstruction.NonVacuity (334ms)
+⚠ [2217/2245] Built ATI.Reconstruction.FirstOrderPolicy (1.9s)
+warning: ATI/Reconstruction/FirstOrderPolicy.lean: imports `Mathlib.Data.Rat.BigOperators` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ATI/Reconstruction/FirstOrderPolicy.lean: imports `Mathlib.Algebra.BigOperators.Group.Finset.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ATI/Reconstruction/FirstOrderPolicy.lean: imports `Mathlib.Data.Fintype.BigOperators` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ATI/Reconstruction/FirstOrderPolicy.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ATI/Reconstruction/FirstOrderPolicy.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ATI/Reconstruction/FirstOrderPolicy.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ATI/Reconstruction/FirstOrderPolicy.lean:87:0: automatically included section variable(s) unused in theorem `ATI.Reconstruction.FirstOrderPolicy.qhat_eq_conditional_expectedQ`:
+  [Fintype Means]
+  [DecidableEq Means]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Means] [DecidableEq Means] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ATI/Reconstruction/FirstOrderPolicy.lean:137:0: automatically included section variable(s) unused in theorem `ATI.Reconstruction.FirstOrderPolicy.policy_value_eq_pureQ_mixture`:
+  [DecidableEq Means]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq Means] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [2218/2245] Built ATI.Reconstruction.ReflectiveOptimization (2.2s)
+warning: ATI/Reconstruction/ReflectiveOptimization.lean: imports `Mathlib.Topology.Instances.Real.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2219/2245] Built ATI.Reconstruction.FullAmountChain (2.6s)
+warning: ATI/Reconstruction/FullAmountChain.lean: imports `Mathlib.Algebra.Order.Field.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ATI/Reconstruction/FullAmountChain.lean: imports `Mathlib.Data.Finset.Max` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ATI/Reconstruction/FullAmountChain.lean:129:0: automatically included section variable(s) unused in theorem `ATI.Reconstruction.FullAmountChain.refersToActual_of_one_reality`:
+  [Fintype Means]
+  [DecidableEq Means]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Means] [DecidableEq Means] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ATI/Reconstruction/FullAmountChain.lean:135:0: automatically included section variable(s) unused in theorem `ATI.Reconstruction.FullAmountChain.means_invariance`:
+  [Fintype Means]
+  [DecidableEq Means]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Means] [DecidableEq Means] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ATI/Reconstruction/FullAmountChain.lean:160:0: automatically included section variable(s) unused in theorem `ATI.Reconstruction.FullAmountChain.weak_reading_faithful_iff`:
+  [Fintype Means]
+  [DecidableEq Means]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Means] [DecidableEq Means] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ATI/Reconstruction/FullAmountChain.lean:204:0: automatically included section variable(s) unused in theorem `ATI.Reconstruction.FullAmountChain.ratio_ranking_eq_qhat_ranking`:
+  [Fintype Means]
+  [DecidableEq Means]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Means] [DecidableEq Means] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ATI/Reconstruction/FullAmountChain.lean:476:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: ATI/Reconstruction/FullAmountChain.lean:478:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: ATI/Reconstruction/FullAmountChain.lean:499:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: ATI/Reconstruction/FullAmountChain.lean:518:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+⚠ [2220/2245] Built ATI.Reconstruction.PStarRealizationDegree (1.0s)
+warning: ATI/Reconstruction/PStarRealizationDegree.lean: imports `Mathlib.Algebra.BigOperators.Ring.Finset` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ATI/Reconstruction/PStarRealizationDegree.lean:61:0: automatically included section variable(s) unused in theorem `ATI.Reconstruction.PStarRealizationDegree.policyValue_div'`:
+  [DecidableEq Means]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq Means] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ATI/Reconstruction/PStarRealizationDegree.lean:73:0: automatically included section variable(s) unused in theorem `ATI.Reconstruction.PStarRealizationDegree.pstarDegree_eq`:
+  [Fintype Means]
+  [DecidableEq Means]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Means] [DecidableEq Means] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [2221/2245] Built ATI.Reconstruction.T19Chain (12s)
+warning: ATI/Reconstruction/T19Chain.lean: imports `Mathlib.Algebra.Order.BigOperators.Group.Finset` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ATI/Reconstruction/T19Chain.lean:154:14: This simp argument is unused:
+  List.filter_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h1, h2]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: ATI/Reconstruction/T19Chain.lean:157:16: This simp argument is unused:
+  List.filter_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h1, h2]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: ATI/Reconstruction/T19Chain.lean:159:16: This simp argument is unused:
+  List.filter_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h1, h2]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: ATI/Reconstruction/T19Chain.lean:301:14: This simp argument is unused:
+  List.filter_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hp, ih]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: ATI/Reconstruction/T19Chain.lean:303:14: This simp argument is unused:
+  List.filter_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hp, ih]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: ATI/Reconstruction/T19Chain.lean:442:0: automatically included section variable(s) unused in theorem `ATI.Reconstruction.T19Chain.pstarDegreeOf_eq`:
+  [Fintype Means]
+  [DecidableEq Means]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Means] [DecidableEq Means] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ATI/Reconstruction/T19Chain.lean:870:0: automatically included section variable(s) unused in theorem `ATI.Reconstruction.T19Chain.pstar_prefers_iff`:
+  [Fintype Means]
+  [DecidableEq Means]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Means] [DecidableEq Means] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ATI/Reconstruction/T19Chain.lean:880:0: automatically included section variable(s) unused in theorem `ATI.Reconstruction.T19Chain.richer_process_wins`:
+  [Fintype Means]
+  [DecidableEq Means]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Means] [DecidableEq Means] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ATI/Reconstruction/T19Chain.lean:910:0: automatically included section variable(s) unused in theorem `ATI.Reconstruction.T19Chain.not_violation_of_recognized_top`:
+  [Fintype Means]
+  [DecidableEq Means]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Means] [DecidableEq Means] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ATI/Reconstruction/T19Chain.lean:931:0: automatically included section variable(s) unused in theorem `ATI.Reconstruction.T19Chain.AgentProcess.recognized_iff`:
+  [Fintype Means]
+  [DecidableEq Means]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Means] [DecidableEq Means] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ATI/Reconstruction/T19Chain.lean:944:0: automatically included section variable(s) unused in theorem `ATI.Reconstruction.T19Chain.AgentProcess.governed_after_maximal`:
+  [Fintype Means]
+  [DecidableEq Means]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Means] [DecidableEq Means] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ATI/Reconstruction/T19Chain.lean:972:0: automatically included section variable(s) unused in theorem `ATI.Reconstruction.T19Chain.AgentProcess.horizon_extends`:
+  [Fintype Means]
+  [DecidableEq Means]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Means] [DecidableEq Means] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ATI/Reconstruction/T19Chain.lean:1007:0: automatically included section variable(s) unused in theorem `ATI.Reconstruction.T19Chain.expected_window_split`:
+  [Fintype Means]
+  [DecidableEq Means]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Means] [DecidableEq Means] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ATI/Reconstruction/T19Chain.lean:1086:0: automatically included section variable(s) unused in theorem `ATI.Reconstruction.T19Chain.no_gap_if_aligned`:
+  [Fintype Means]
+  [DecidableEq Means]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Means] [DecidableEq Means] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ATI/Reconstruction/T19Chain.lean:1150:0: automatically included section variable(s) unused in theorem `ATI.Reconstruction.T19Chain.declared_constraints_make_any_choice_governed`:
+  [Fintype Means]
+  [DecidableEq Means]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Means] [DecidableEq Means] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ATI/Reconstruction/T19Chain.lean:1177:0: automatically included section variable(s) unused in theorem `ATI.Reconstruction.T19Chain.constrained_value_le`:
+  [Fintype Means]
+  [DecidableEq Means]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Means] [DecidableEq Means] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ATI/Reconstruction/T19Chain.lean:1216:0: automatically included section variable(s) unused in theorem `ATI.Reconstruction.T19Chain.EvolvingAgent.chooses_improvement`:
+  [Fintype Means]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Means] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ATI/Reconstruction/T19Chain.lean:1388:0: automatically included section variable(s) unused in theorem `ATI.Reconstruction.T19Chain.PStarOnlyStage.gains_generation`:
+  [Fintype Means]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Means] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ATI/Reconstruction/T19Chain.lean:1420:0: automatically included section variable(s) unused in theorem `ATI.Reconstruction.T19Chain.ClosedChooser.mf_never_recognized`:
+  [Fintype Means]
+  [DecidableEq Means]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Means] [DecidableEq Means] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ATI/Reconstruction/T19Chain.lean:1448:46: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [exState] at h
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: ATI/Reconstruction/T19Chain.lean:1484:0: automatically included section variable(s) unused in theorem `ATI.Reconstruction.T19Chain.tcap_capacity_excludes`:
+  [Fintype Means]
+  [DecidableEq Means]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Means] [DecidableEq Means] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ATI/Reconstruction/T19Chain.lean:1551:0: automatically included section variable(s) unused in theorem `ATI.Reconstruction.T19Chain.rep_optimal_exists`:
+  [DecidableEq Means]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq Means] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ATI/Reconstruction/T19Chain.lean:1608:0: automatically included section variable(s) unused in theorem `ATI.Reconstruction.T19Chain.RootProblem.governedAt_iff_optimalAt`:
+  [Fintype Means]
+  [DecidableEq Means]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Means] [DecidableEq Means] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ATI/Reconstruction/T19Chain.lean:1709:0: automatically included section variable(s) unused in theorem `ATI.Reconstruction.T19Chain.ChoiceEquiv.same_optimal`:
+  [Fintype Means]
+  [DecidableEq Means]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Means] [DecidableEq Means] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ATI/Reconstruction/T19Chain.lean:1742:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: ATI/Reconstruction/T19Chain.lean:1822:0: automatically included section variable(s) unused in theorem `ATI.Reconstruction.T19Chain.DynProblem.V_succ`:
+  [DecidableEq Means]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq Means] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ATI/Reconstruction/T19Chain.lean:1826:0: automatically included section variable(s) unused in theorem `ATI.Reconstruction.T19Chain.DynProblem.total_succ`:
+  [Fintype Means]
+  [DecidableEq Means]
+  [Nonempty Means]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Means] [DecidableEq Means] [Nonempty Means] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ATI/Reconstruction/T19Chain.lean:1937:0: automatically included section variable(s) unused in theorem `ATI.Reconstruction.T19Chain.MultiProblem.dominates_exists_iff`:
+  [Fintype Means]
+  [DecidableEq Means]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Means] [DecidableEq Means] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ATI/Reconstruction/T19Chain.lean:2009:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: ATI/Reconstruction/T19Chain.lean:2003:0: automatically included section variable(s) unused in theorem `ATI.Reconstruction.T19Chain.MultiProblem.retained_contradiction_violates`:
+  [Fintype Means]
+  [DecidableEq Means]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Means] [DecidableEq Means] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ATI/Reconstruction/T19Chain.lean:2022:6: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: ATI/Reconstruction/T19Chain.lean:2022:22: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: ATI/Reconstruction/T19Chain.lean:2034:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: ATI/Reconstruction/T19Chain.lean:2038:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: ATI/Reconstruction/T19Chain.lean:2107:0: automatically included section variable(s) unused in theorem `ATI.Reconstruction.T19Chain.RootProblem.oppLoss_nonneg`:
+  [Fintype Means]
+  [DecidableEq Means]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Means] [DecidableEq Means] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ATI/Reconstruction/T19Chain.lean:2336:6: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: ATI/Reconstruction/T19Chain.lean:2333:0: automatically included section variable(s) unused in theorem `ATI.Reconstruction.T19Chain.IdealTarget.factual_zero`:
+  [Fintype Means]
+  [DecidableEq Means]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Means] [DecidableEq Means] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ATI/Reconstruction/T19Chain.lean:2338:0: automatically included section variable(s) unused in theorem `ATI.Reconstruction.T19Chain.IdealTarget.collapsed_governs_nothing`:
+  [Fintype Means]
+  [DecidableEq Means]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Means] [DecidableEq Means] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ATI/Reconstruction/T19Chain.lean:2349:0: automatically included section variable(s) unused in theorem `ATI.Reconstruction.T19Chain.IdealTarget.collapsed_fails_nonvacuity`:
+  [Fintype Means]
+  [DecidableEq Means]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Means] [DecidableEq Means] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ATI/Reconstruction/T19Chain.lean:2523:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: ATI/Reconstruction/T19Chain.lean:2523:19: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: ATI/Reconstruction/T19Chain.lean:2524:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: ATI/Reconstruction/T19Chain.lean:2524:19: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: ATI/Reconstruction/T19Chain.lean:2554:34: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+warning: ATI/Reconstruction/T19Chain.lean:2561:34: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+warning: ATI/Reconstruction/T19Chain.lean:2742:0: automatically included section variable(s) unused in theorem `ATI.Reconstruction.T19Chain.SocialRep.predicts`:
+  [Fintype Means]
+  [DecidableEq Means]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Means] [DecidableEq Means] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ATI/Reconstruction/T19Chain.lean:2751:0: automatically included section variable(s) unused in theorem `ATI.Reconstruction.T19Chain.RootProblem.dominates_unique`:
+  [Fintype Means]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Means] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [2222/2245] Built ATI.Reconstruction.ATIEvalFixedPoint (2.2s)
+warning: ATI/Reconstruction/ATIEvalFixedPoint.lean: imports `Mathlib.Algebra.Order.Field.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ATI/Reconstruction/ATIEvalFixedPoint.lean: imports `Mathlib.Data.Finset.Max` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ATI/Reconstruction/ATIEvalFixedPoint.lean: imports `Mathlib.Algebra.BigOperators.Field` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ATI/Reconstruction/ATIEvalFixedPoint.lean: imports `Mathlib.Data.Fintype.Powerset` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ATI/Reconstruction/ATIEvalFixedPoint.lean:86:0: automatically included section variable(s) unused in theorem `ATI.Reconstruction.EvalFixedPoint.V_sameRanking`:
+  [Fintype Means]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Means] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ATI/Reconstruction/ATIEvalFixedPoint.lean:103:0: automatically included section variable(s) unused in theorem `ATI.Reconstruction.EvalFixedPoint.indexed_not_same`:
+  [Fintype Means]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Means] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ATI/Reconstruction/ATIEvalFixedPoint.lean:192:0: automatically included section variable(s) unused in theorem `ATI.Reconstruction.EvalFixedPoint.origF_eq`:
+  [Fintype Means]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Means] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ATI/Reconstruction/ATIEvalFixedPoint.lean:213:0: automatically included section variable(s) unused in theorem `ATI.Reconstruction.EvalFixedPoint.EF_not_vary`:
+  [Fintype Means]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Means] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ATI/Reconstruction/ATIEvalFixedPoint.lean:266:0: automatically included section variable(s) unused in theorem `ATI.Reconstruction.EvalFixedPoint.jointEqD_iff`:
+  [Fintype Means]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Means] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ATI/Reconstruction/ATIEvalFixedPoint.lean:390:0: automatically included section variable(s) unused in theorem `ATI.Reconstruction.EvalFixedPoint.pickOf_spec`:
+  [Fintype Means]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Means] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ATI/Reconstruction/ATIEvalFixedPoint.lean:420:0: automatically included section variable(s) unused in theorem `ATI.Reconstruction.EvalFixedPoint.onePath_of_onePathP`:
+  [Fintype Means]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Means] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ATI/Reconstruction/ATIEvalFixedPoint.lean:447:0: automatically included section variable(s) unused in theorem `ATI.Reconstruction.EvalFixedPoint.onePath_of_exclusive`:
+  [Fintype Means]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Means] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ATI/Reconstruction/ATIEvalFixedPoint.lean:454:0: automatically included section variable(s) unused in theorem `ATI.Reconstruction.EvalFixedPoint.exclusive_of_onePath`:
+  [Fintype Means]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Means] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ATI/Reconstruction/ATIEvalFixedPoint.lean:474:0: automatically included section variable(s) unused in theorem `ATI.Reconstruction.EvalFixedPoint.comboRel_onePath`:
+  [DecidableEq Act]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq Act] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [2223/2245] Built ATI.Partitions.PaperIIProspective (1.8s)
+⚠ [2224/2245] Built ATI.Reconstruction.ATIRespectsReality (1.9s)
+warning: ATI/Reconstruction/ATIRespectsReality.lean:117:4: The namespace `RespectsReality` is duplicated in the declaration `ATI.Reconstruction.RespectsReality.WorldModel.RespectsReality`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+warning: ATI/Reconstruction/ATIRespectsReality.lean:129:0: automatically included section variable(s) unused in theorem `ATI.Reconstruction.RespectsReality.WorldModel.respects_zero`:
+  [Fintype Means]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Means] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ATI/Reconstruction/ATIRespectsReality.lean:136:0: automatically included section variable(s) unused in theorem `ATI.Reconstruction.RespectsReality.WorldModel.not_respectsPos_zero`:
+  [Fintype Means]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Means] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ATI/Reconstruction/ATIRespectsReality.lean:141:0: automatically included section variable(s) unused in theorem `ATI.Reconstruction.RespectsReality.WorldModel.solves_choice_unique`:
+  [Fintype Means]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Means] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ATI/Reconstruction/ATIRespectsReality.lean:152:0: automatically included section variable(s) unused in theorem `ATI.Reconstruction.RespectsReality.WorldModel.respects_iff_jointEqD`:
+  [Fintype Means]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Means] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ATI/Reconstruction/ATIRespectsReality.lean:222:0: automatically included section variable(s) unused in theorem `ATI.Reconstruction.RespectsReality.EF_not_vary_any`:
+  [Fintype Means]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Means] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ATI/Reconstruction/ATIRespectsReality.lean:236:0: automatically included section variable(s) unused in theorem `ATI.Reconstruction.RespectsReality.invariant_of_ranksByExpectedM`:
+  [Fintype Means]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Means] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ATI/Reconstruction/ATIRespectsReality.lean:276:0: automatically included section variable(s) unused in theorem `ATI.Reconstruction.RespectsReality.WorldModel.respectsV_iff_jointEqV`:
+  [Fintype Means]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Means] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ATI/Reconstruction/ATIRespectsReality.lean:300:0: automatically included section variable(s) unused in theorem `ATI.Reconstruction.RespectsReality.WorldModel.solves_iff_solvesV`:
+  [Fintype Means]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Means] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ATI/Reconstruction/ATIRespectsReality.lean:337:0: automatically included section variable(s) unused in theorem `ATI.Reconstruction.RespectsReality.WorldModel.Fq_indep`:
+  [Fintype Means]
+  [Fintype Ω]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Means] [Fintype Ω] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ATI/Reconstruction/ATIRespectsReality.lean:343:0: automatically included section variable(s) unused in theorem `ATI.Reconstruction.RespectsReality.WorldModel.condEst_const_of_indep`:
+  [Fintype Means]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Means] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ATI/Reconstruction/ATIRespectsReality.lean:350:0: automatically included section variable(s) unused in theorem `ATI.Reconstruction.RespectsReality.WorldModel.condEst_Mq`:
+  [Fintype Means]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Means] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ATI/Reconstruction/ATIRespectsReality.lean:378:0: automatically included section variable(s) unused in theorem `ATI.Reconstruction.RespectsReality.WorldModel.Mq_eq_Fq_on_pick`:
+  [Fintype Means]
+  [Fintype Ω]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Means] [Fintype Ω] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ATI/Reconstruction/ATIRespectsReality.lean:384:0: automatically included section variable(s) unused in theorem `ATI.Reconstruction.RespectsReality.WorldModel.weak_iff_estimate_of_Mq`:
+  [Fintype Means]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Means] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [2225/2245] Built ATI.Reconstruction.ATICommonFullAmount (1.9s)
+warning: ATI/Reconstruction/ATICommonFullAmount.lean:136:0: automatically included section variable(s) unused in theorem `ATI.Reconstruction.CommonFullAmount.pick_faithful`:
+  [Fintype Means]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Means] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ATI/Reconstruction/ATICommonFullAmount.lean:164:0: automatically included section variable(s) unused in theorem `ATI.Reconstruction.CommonFullAmount.expectedQ_pick`:
+  [Fintype Means]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Means] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [2226/2245] Built ATI.Reconstruction.ATIFullAmountSemantics (1.3s)
+warning: ATI/Reconstruction/ATIFullAmountSemantics.lean:39:0: automatically included section variable(s) unused in theorem `ATI.Reconstruction.FullAmountSemantics.d10Remainder_of_containsAll`:
+  [Fintype Means]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Means] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ATI/Reconstruction/ATIFullAmountSemantics.lean:85:0: automatically included section variable(s) unused in theorem `ATI.Reconstruction.FullAmountSemantics.impossible_every_means_faithful`:
+  [Fintype Means]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Means] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ATI/Reconstruction/ATIFullAmountSemantics.lean:101:0: automatically included section variable(s) unused in theorem `ATI.Reconstruction.FullAmountSemantics.impossible_not_repPossible`:
+  [Fintype Means]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Means] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [2227/2245] Built ATI.Reconstruction.ATIRatchetWindow (1.4s)
+warning: ATI/Reconstruction/ATIRatchetWindow.lean: imports `Mathlib.Algebra.Order.BigOperators.Group.Finset` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ATI/Reconstruction/ATIRatchetWindow.lean:133:0: automatically included section variable(s) unused in theorem `ATI.Reconstruction.RatchetWindow.windowM_mono`:
+  [Fintype Ω]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Ω] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [2228/2245] Built ATI.Reconstruction.ATIT19Bridge (1.5s)
+warning: ATI/Reconstruction/ATIT19Bridge.lean: imports `Mathlib.Algebra.BigOperators.Ring.Finset` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ATI/Reconstruction/ATIT19Bridge.lean: imports `Mathlib.Algebra.BigOperators.Fin` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ATI/Reconstruction/ATIT19Bridge.lean:31:0: automatically included section variable(s) unused in theorem `ATI.Reconstruction.ATIT19Bridge.pick_feasible`:
+  [DecidableEq Means]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq Means] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [2229/2245] Built ATI.Reconstruction.PStarSocial (1.3s)
+warning: ATI/Reconstruction/PStarSocial.lean:74:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+✔ [2230/2245] Built ATI.Reconstruction.ATIPStarEndpoint (1.4s)
+✔ [2231/2245] Built ATI.Reconstruction.ATIT19Main (1.3s)
+✔ [2232/2245] Built ATI.Reconstruction.PStarInfluence (1.5s)
+✔ [2233/2245] Built ATI.Reconstruction.MetaReflectionStopping (1.7s)
+✔ [2234/2245] Built ATI.Reconstruction.PStarCatchUp (1.6s)
+✔ [2235/2245] Built ATI.Reconstruction.MetaReflectionBounds (1.5s)
+✔ [2236/2245] Built ATI.Reconstruction.EpistemicFormation (1.4s)
+⚠ [2237/2245] Built ATI.Reconstruction.D24InformationFormation (1.8s)
+warning: ATI/Reconstruction/D24InformationFormation.lean:59:53: This simp argument is unused:
+  List.filter_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [localValue, h] at ih ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: ATI/Reconstruction/D24InformationFormation.lean:95:34: This simp argument is unused:
+  List.forall_mem_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [valueFrontier, h, ih, max_le_iff]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: ATI/Reconstruction/D24InformationFormation.lean:95:56: This simp argument is unused:
+  max_le_iff
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [valueFrontier, h, ih, List.forall_mem_cons]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: ATI/Reconstruction/D24InformationFormation.lean:114:70: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [2238/2245] Built ATI.Reconstruction.FiniteInformationValue (1.9s)
+warning: ATI/Reconstruction/FiniteInformationValue.lean: imports `Mathlib.Data.Fintype.BigOperators` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ATI/Reconstruction/FiniteInformationValue.lean:30:0: automatically included section variable(s) unused in theorem `ATI.Reconstruction.FiniteInformationValue.posterior_distribution`:
+  [Fintype Signal]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Signal] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ATI/Reconstruction/FiniteInformationValue.lean:42:0: automatically included section variable(s) unused in theorem `ATI.Reconstruction.FiniteInformationValue.weighted_gap_eq_posterior`:
+  [Fintype Signal]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Signal] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ATI/Reconstruction/FiniteInformationValue.lean:125:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ATI/Reconstruction/FiniteInformationValue.lean:128:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+✔ [2239/2245] Built ATI.Reconstruction.PhysicalInformationTransition (2.8s)
+✔ [2240/2245] Built ATI.Reconstruction.EndogenousInformationChoice (2.6s)
+✔ [2241/2245] Built ATI.Reconstruction.LocalWindowFixity (2.7s)
+✔ [2242/2245] Built ATI.Partitions.Other (2.4s)
+✔ [2243/2245] Built ATI.Reconstruction (2.3s)
+✔ [2244/2245] Built ATI (3.3s)
+Build completed successfully (2245 jobs).

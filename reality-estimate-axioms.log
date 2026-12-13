@@ -1,0 +1,15 @@
+'ATI.Reconstruction.RespectsReality.WorldModel.condEst_const_of_indep' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATI.Reconstruction.RespectsReality.WorldModel.estimateOfF_iff_respectsV' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATI.Reconstruction.RespectsReality.WorldModel.EF_not_vary_of_estimate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATI.Reconstruction.RespectsReality.WorldModel.weak_iff_estimate_of_Mq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATI.Reconstruction.RespectsReality.max_of_not_exceed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.RespectsReality.not_exceed_iff_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.RespectsReality.indexed_never_exceeds' depends on axioms: [propext, Classical.choice, Quot.sound]

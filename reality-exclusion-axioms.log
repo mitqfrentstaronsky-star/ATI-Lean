@@ -1,0 +1,4 @@
+'ATI.Reconstruction.RespectsReality.read2_excludes_both_ways' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.RespectsReality.read2_not_oneWay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.RespectsReality.ratio_exclusion_one_way' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.RespectsReality.read1_exclusion_one_way' depends on axioms: [propext, Classical.choice, Quot.sound]

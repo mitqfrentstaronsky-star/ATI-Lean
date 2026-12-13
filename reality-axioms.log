@@ -1,0 +1,41 @@
+'ATI.Reconstruction.RespectsReality.WorldModel.solves_choice_unique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATI.Reconstruction.RespectsReality.WorldModel.respects_iff_jointEqD' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATI.Reconstruction.RespectsReality.WorldModel.respects_iff_fixed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATI.Reconstruction.RespectsReality.WorldModel.respects_iterate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATI.Reconstruction.RespectsReality.WorldModel.EF_not_vary_of_respects' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATI.Reconstruction.RespectsReality.WorldModel.ratio_of_respects' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATI.Reconstruction.RespectsReality.WorldModel.EF_max_of_respects' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATI.Reconstruction.RespectsReality.WorldModel.EF_max_of_mech' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATI.Reconstruction.RespectsReality.exogenous_loses_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.RespectsReality.EF_not_vary_any' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.RespectsReality.invariant_of_faithful' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.RespectsReality.EF_max_any' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.RespectsReality.jointEqV_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.RespectsReality.origF_faithful' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.RespectsReality.WorldModel.respectsV_iff_jointEqV' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATI.Reconstruction.RespectsReality.WorldModel.standard_is_reality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATI.Reconstruction.RespectsReality.WorldModel.EF_not_vary_V' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.RespectsReality.WorldModel.EF_max_V' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.RespectsReality.WorldModel.solves_iff_solvesV' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

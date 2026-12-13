@@ -1,0 +1,31 @@
+⚠ [2076/2082] Replayed ATI.Reconstruction.ATIEbitForm
+warning: ATI/Reconstruction/ATIEbitForm.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Base` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ATI/Reconstruction/ATIEbitForm.lean: imports `Mathlib.Algebra.Order.Round` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ATI/Reconstruction/ATIEbitForm.lean: imports `Mathlib.Data.Finset.Prod` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ATI/Reconstruction/ATIEbitForm.lean: imports `Mathlib.Data.Set.Finite.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ATI/Reconstruction/ATIEbitForm.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ATI/Reconstruction/ATIEbitForm.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ATI/Reconstruction/ATIEbitForm.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ATI/Reconstruction/ATIEbitForm.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2077/2082] Replayed ATI.Reconstruction.ATIEventPairing
+warning: ATI/Reconstruction/ATIEventPairing.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Base` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ATI/Reconstruction/ATIEventPairing.lean: imports `Mathlib.Algebra.Order.Round` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ATI/Reconstruction/ATIEventPairing.lean: imports `Mathlib.Data.Finset.Prod` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ATI/Reconstruction/ATIEventPairing.lean: imports `Mathlib.Data.Set.Finite.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ATI/Reconstruction/ATIEventPairing.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ATI/Reconstruction/ATIEventPairing.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ATI/Reconstruction/ATIEventPairing.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ATI/Reconstruction/ATIEventPairing.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2079/2082] Replayed ATI.Reconstruction.ATISurfaceInvariance
+warning: ATI/Reconstruction/ATISurfaceInvariance.lean: imports `Mathlib.Data.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ATI/Reconstruction/ATISurfaceInvariance.lean: imports `Mathlib.Algebra.BigOperators.Group.Finset.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ATI/Reconstruction/ATISurfaceInvariance.lean:1:0: 'Mathlib.Data.Real.Basic' has been deprecated: please replace this import by
+
+import Mathlib.Basic.Real.Basic
+⚠ [2081/2082] Replayed ATI.Reconstruction.ATIPolicyFinite
+warning: ATI/Reconstruction/ATIPolicyFinite.lean: imports `Mathlib.Data.Set.Finite.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2082/2082] Built ATI.Reconstruction.ATIPolicyFiniteNonvacuity (2.5s)
+warning: ATI/Reconstruction/ATIPolicyFiniteNonvacuity.lean:28:24: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Build completed successfully (2082 jobs).

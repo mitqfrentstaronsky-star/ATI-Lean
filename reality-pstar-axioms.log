@@ -1,0 +1,6 @@
+'ATI.Reconstruction.RespectsReality.invariant_of_ranksByExpectedM' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATI.Reconstruction.RespectsReality.pstar_ranksByExpectedM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.RespectsReality.WorldModel.EF_max_pstar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.RespectsReality.WorldModel.EF_not_vary_V' depends on axioms: [propext, Classical.choice, Quot.sound]

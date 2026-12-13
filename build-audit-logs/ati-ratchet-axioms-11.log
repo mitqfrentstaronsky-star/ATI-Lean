@@ -1,0 +1,11 @@
+'ATI.Reconstruction.RatchetFinite.completes_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.RatchetFinite.not_completes_of_cofinal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.RatchetFinite.frontier_le_tauR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.RatchetFinite.objects_within_tauR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.RatchetFinite.ratchet_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.RatchetFinite.ratchet_le_tauR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.RatchetFinite.tauR_eq_ratchet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.RatchetFinite.tauR_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.RatchetFinite.update_stop' does not depend on any axioms
+'ATI.Reconstruction.RatchetFinite.optimal_strategy_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.RatchetFinite.frontier_finite_regardless' depends on axioms: [propext, Classical.choice, Quot.sound]

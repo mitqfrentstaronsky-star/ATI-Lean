@@ -1,0 +1,477 @@
+import ATI.Reconstruction.WeightNormalization
+import ATI.Reconstruction.ProspectivePhysicalM
+import ATI.Reconstruction.D7Action
+
+/-! First-order prospective layer from ATI_Formalization.docx.
+
+The conditional model gives each represented means a prospective value (the
+expectation of the one posterior factual Q). The strengthened functional D7
+interpretation must explain why its purpose-owned evaluator rejects strictly
+inferior means; the older necessary-condition-only D7 interface cannot prove
+that field. Given this interpretation and an actual output that passes the
+evaluator, F3 and then `maximal` follow. No alternative history or time
+normalisation is added.
+-/
+namespace ATI.Reconstruction.ProspectiveDominance
+
+open ProspectivePhysicalM
+
+structure ConditionalModel (Action Outcome : Type) where
+  candidates : List Action
+  predicted : Action → List (Nat × Outcome)
+  q : Action → Outcome → Nat
+
+def indexedConditionalModel
+    {Purpose Action Scenario Outcome System Event State : Type}
+    (F : IndexedFrame Purpose Action Scenario Outcome System Event State)
+    (candidates : List Action)
+    (achieved : Action → Scenario → Outcome → Bool) :
+    ConditionalModel Action (Scenario × Outcome) where
+  candidates := candidates
+  predicted := fun action => F.scenarios.map (fun scenario =>
+    (F.subjectiveWeight action scenario, (scenario, F.predicted action scenario)))
+  q := fun action pair =>
+    if achieved action pair.1 pair.2 then indexedS F action pair.1 pair.2 else 0
+
+def indexedExpectedQ
+    {Purpose Action Scenario Outcome System Event State : Type}
+    (F : IndexedFrame Purpose Action Scenario Outcome System Event State)
+    (achieved : Action → Scenario → Outcome → Bool) (action : Action) : Nat :=
+  (F.scenarios.map (fun scenario =>
+    F.subjectiveWeight action scenario *
+      (if achieved action scenario (F.predicted action scenario) then
+        indexedS F action scenario (F.predicted action scenario) else 0))).sum
+
+def prospectiveValue {Action Outcome : Type}
+    (M : ConditionalModel Action Outcome) (a : Action) : Nat :=
+  ((M.predicted a).map (fun pq => pq.1 * M.q a pq.2)).sum
+
+theorem indexed_model_value_is_window_expected_Q
+    {Purpose Action Scenario Outcome System Event State : Type}
+    (F : IndexedFrame Purpose Action Scenario Outcome System Event State)
+    (candidates : List Action)
+    (achieved : Action → Scenario → Outcome → Bool) (action : Action) :
+    prospectiveValue (indexedConditionalModel F candidates achieved) action =
+      indexedExpectedQ F achieved action := by
+  unfold prospectiveValue indexedConditionalModel indexedExpectedQ
+  induction F.scenarios with
+  | nil => rfl
+  | cons scenario rest ih =>
+    simp only [List.map_cons, List.sum_cons]
+    rw [ih]
+
+theorem indexed_expectedQ_eq_expectedM_if_achieved
+    {Purpose Action Scenario Outcome System Event State : Type}
+    (F : IndexedFrame Purpose Action Scenario Outcome System Event State)
+    (achieved : Action → Scenario → Outcome → Bool) (action : Action)
+    (all_achieved : ∀ scenario, scenario ∈ F.scenarios →
+      achieved action scenario (F.predicted action scenario) = true) :
+    indexedExpectedQ F achieved action = indexedExpectedS F action := by
+  unfold indexedExpectedQ indexedExpectedS
+  apply congrArg List.sum
+  apply List.map_congr_left
+  intro scenario member
+  simp [all_achieved scenario member]
+
+def StrictlyHigher {Action Outcome : Type}
+    (M : ConditionalModel Action Outcome) (higher lower : Action) : Prop :=
+  prospectiveValue M lower < prospectiveValue M higher
+
+/- Explicit D7/L-DEFR bridge obligation: genuinely dominant P* excludes a
+  represented means that its complete current model ranks strictly lower. -/
+structure DominatedChoice {Action Outcome : Type}
+    (M : ConditionalModel Action Outcome) where
+  selected : Action
+  selected_mem : selected ∈ M.candidates
+  excludes_strictly_lower :
+    ∀ higher, higher ∈ M.candidates →
+      StrictlyHigher M higher selected → False
+
+/- L-DEFR's action-direction at the general-purpose level. `advances` is a
+target-directed strict ordering, independent of any probability or Q-value.
+The operative dominance clause says a selected means cannot be strictly lower
+in that ordering; ties and incomparability are not decided here. This is the
+strengthened interpretation of the paper's functional-role language, not a
+consequence of D7(a)'s necessary-condition clause in isolation. -/
+structure TargetDirectedSelection (Action : Type) where
+  candidates : List Action
+  advances : Action → Action → Prop
+  selected : Action
+  represented : selected ∈ candidates
+  respects_strict_order :
+    ∀ higher lower, higher ∈ candidates → lower ∈ candidates →
+      advances higher lower → selected ≠ lower
+
+/-- The generic target-ordering part of the revised D7 decision projects to
+the prospective selection interface. No Q or expected value is used here. -/
+def TargetDirectedSelection.ofD7
+    {Action Outcome : Type} (G : D7Action.Goal Outcome)
+    (D : D7Action.Decision Action Outcome)
+    (dominance : D7Action.PurposeDominance G D)
+    (candidates : List Action)
+    (represented_iff : ∀ action, D.represented action ↔ action ∈ candidates) :
+    TargetDirectedSelection Action where
+  candidates := candidates
+  advances := dominance.advances
+  selected := D.selected
+  represented := (represented_iff D.selected).mp D.selected_represented
+  respects_strict_order := by
+    intro higher lower higher_mem lower_mem ordered
+    exact dominance.strict_direction higher lower
+      ((represented_iff higher).mpr higher_mem)
+      ((represented_iff lower).mpr lower_mem) ordered
+
+structure D7Selection {Action Outcome : Type}
+    (M : ConditionalModel Action Outcome) where
+  direction : TargetDirectedSelection Action
+  same_candidates : direction.candidates = M.candidates
+  pstar_order_iff :
+    ∀ higher lower, higher ∈ M.candidates → lower ∈ M.candidates →
+      (direction.advances higher lower ↔ StrictlyHigher M higher lower)
+
+/-- Instantiation of prospective D7 from the revised general D7 definition.
+The only P*-specific premise is the explicit ordering bridge; in particular,
+no ArgMax premise enters this construction. -/
+def D7Selection.ofPurposeDominance
+    {Action Outcome PhysicalOutcome : Type}
+    (M : ConditionalModel Action Outcome)
+    (G : D7Action.Goal PhysicalOutcome)
+    (D : D7Action.Decision Action PhysicalOutcome)
+    (dominance : D7Action.PurposeDominance G D)
+    (represented_iff : ∀ action, D.represented action ↔ action ∈ M.candidates)
+    (order_iff : ∀ higher lower,
+      higher ∈ M.candidates → lower ∈ M.candidates →
+      (dominance.advances higher lower ↔ StrictlyHigher M higher lower)) :
+    D7Selection M where
+  direction := TargetDirectedSelection.ofD7 G D dominance M.candidates represented_iff
+  same_candidates := rfl
+  pstar_order_iff := order_iff
+
+def D7Selection.selected {Action Outcome : Type}
+    {M : ConditionalModel Action Outcome} (D : D7Selection M) : Action :=
+  D.direction.selected
+
+theorem D7Selection.represented {Action Outcome : Type}
+    {M : ConditionalModel Action Outcome} (D : D7Selection M) :
+    D.selected ∈ M.candidates := by
+  rw [← D.same_candidates]
+  exact D.direction.represented
+
+theorem d7_pairwise_exclusion
+    {Action Outcome : Type} (M : ConditionalModel Action Outcome)
+    (D : D7Selection M) (higher : Action)
+    (represented : higher ∈ M.candidates)
+    (strict : StrictlyHigher M higher D.selected) : False := by
+  have ordered := (D.pstar_order_iff higher D.selected
+    represented D.represented).mpr strict
+  have notSelected := D.direction.respects_strict_order
+    higher D.selected (D.same_candidates ▸ represented)
+    (D.same_candidates ▸ D.represented) ordered
+  exact notSelected rfl
+
+theorem f3_from_revised_d7
+    {Action Outcome PhysicalOutcome : Type}
+    (M : ConditionalModel Action Outcome)
+    (G : D7Action.Goal PhysicalOutcome)
+    (D : D7Action.Decision Action PhysicalOutcome)
+    (dominance : D7Action.PurposeDominance G D)
+    (represented_iff : ∀ action, D.represented action ↔ action ∈ M.candidates)
+    (order_iff : ∀ higher lower,
+      higher ∈ M.candidates → lower ∈ M.candidates →
+      (dominance.advances higher lower ↔ StrictlyHigher M higher lower))
+    (higher : Action) (higher_mem : higher ∈ M.candidates)
+    (strict : StrictlyHigher M higher D.selected) : False := by
+  exact d7_pairwise_exclusion M
+    (D7Selection.ofPurposeDominance M G D dominance represented_iff order_iff)
+    higher higher_mem strict
+
+def D7Selection.toDominatedChoice
+    {Action Outcome : Type} {M : ConditionalModel Action Outcome}
+    (D : D7Selection M) : DominatedChoice M where
+  selected := D.selected
+  selected_mem := D.represented
+  excludes_strictly_lower := fun higher represented strict =>
+    d7_pairwise_exclusion M D higher represented strict
+
+def maximal {Action Outcome : Type}
+    (M : ConditionalModel Action Outcome) (a : Action) : Prop :=
+  a ∈ M.candidates ∧
+    ∀ b, b ∈ M.candidates → prospectiveValue M b ≤ prospectiveValue M a
+
+theorem dominated_choice_is_argmax
+    {Action Outcome : Type} (M : ConditionalModel Action Outcome)
+    (D : DominatedChoice M) : maximal M D.selected := by
+  refine ⟨D.selected_mem, ?_⟩
+  intro b hb
+  by_cases hle : prospectiveValue M b ≤ prospectiveValue M D.selected
+  · exact hle
+  · have strict : prospectiveValue M D.selected < prospectiveValue M b :=
+      Nat.lt_of_not_ge hle
+    exact False.elim (D.excludes_strictly_lower b hb (by exact strict))
+
+theorem d7_selection_is_argmax
+    {Action Outcome : Type} (M : ConditionalModel Action Outcome)
+    (D : D7Selection M) : maximal M D.selected :=
+  dominated_choice_is_argmax M D.toDominatedChoice
+
+theorem indexed_dominated_choice_is_window_Q_argmax
+    {Purpose Action Scenario Outcome System Event State : Type}
+    (F : IndexedFrame Purpose Action Scenario Outcome System Event State)
+    (candidates : List Action)
+    (achieved : Action → Scenario → Outcome → Bool)
+    (D : DominatedChoice (indexedConditionalModel F candidates achieved)) :
+    D.selected ∈ candidates ∧
+      ∀ action, action ∈ candidates →
+        indexedExpectedQ F achieved action ≤ indexedExpectedQ F achieved D.selected := by
+  have hmax := dominated_choice_is_argmax
+    (indexedConditionalModel F candidates achieved) D
+  refine ⟨hmax.1, ?_⟩
+  intro action hmem
+  rw [← indexed_model_value_is_window_expected_Q F candidates achieved action,
+    ← indexed_model_value_is_window_expected_Q F candidates achieved D.selected]
+  exact hmax.2 action hmem
+
+theorem dominated_choice_excludes_strictly_lower
+    {Action Outcome : Type} (M : ConditionalModel Action Outcome)
+    (D : DominatedChoice M) (lower : Action)
+    (lower_mem : lower ∈ M.candidates)
+    (strict : StrictlyHigher M lower D.selected) : False :=
+  D.excludes_strictly_lower lower lower_mem strict
+
+/- Finite mixture calculation for pure-Q prospective evaluation. -/
+def mixtureValue (q : Nat → Nat) (mixture : List (Nat × Nat)) : Nat :=
+  (mixture.map (fun pq => pq.1 * q pq.2)).sum
+
+/- A finite pure-Q evaluator.  `step` is the finite mixture-consistency
+  condition in common-denominator form; it says that adding one represented
+  outcome contributes exactly its weight times its posterior Q. -/
+structure PureQEvaluator where
+  value : List (Nat × Nat) → Nat
+  empty : value [] = 0
+  step : ∀ weight outcome rest,
+    value ((weight, outcome) :: rest) = weight * outcome + value rest
+
+theorem pureQ_value_eq_weighted_sum
+    (E : PureQEvaluator) (mixture : List (Nat × Nat)) :
+    E.value mixture = mixtureValue id mixture := by
+  induction mixture with
+  | nil => simpa [mixtureValue] using E.empty
+  | cons head rest ih =>
+    cases head with
+    | mk weight outcome =>
+      rw [E.step, ih]
+      rfl
+
+theorem pureQ_point_mass_calibration
+    (E : PureQEvaluator) (weight outcome : Nat)
+    (unit : weight = 1) :
+    E.value [(weight, outcome)] = outcome := by
+  rw [E.step, E.empty, unit]
+  simp
+
+/- Semantic bridge: once the conditional result map is calibrated to the
+  posterior factual quantity of the fixed root purpose, the abstract value is
+  exactly the conditional expected Q(P*). -/
+theorem prospectiveValue_is_conditional_pstar_Q
+    {Purpose Action Outcome : Type} (pStar : Purpose)
+    (M : ConditionalModel Action Outcome)
+    (posteriorQ : Purpose → Action → Outcome → Nat)
+    (calibrated : ∀ action outcome, M.q action outcome = posteriorQ pStar action outcome)
+    (action : Action) :
+    prospectiveValue M action =
+      ((M.predicted action).map
+        (fun pq : Nat × Outcome => pq.1 * posteriorQ pStar action pq.2)).sum := by
+  have h : ∀ xs : List (Nat × Outcome),
+      (xs.map (fun pq => pq.1 * M.q action pq.2)).sum =
+        (xs.map (fun pq => pq.1 * posteriorQ pStar action pq.2)).sum := by
+    intro xs
+    induction xs with
+    | nil => rfl
+    | cons pair rest ih =>
+      cases pair with
+      | mk weight outcome =>
+        simp only [List.map_cons, List.sum_cons]
+        rw [calibrated action outcome, ih]
+  exact h (M.predicted action)
+
+def conditionalExpectedQ {Purpose Action Outcome : Type}
+    (pStar : Purpose) (M : ConditionalModel Action Outcome)
+    (posteriorQ : Purpose → Action → Outcome → Nat) (action : Action) : Nat :=
+  ((M.predicted action).map
+    (fun pq : Nat × Outcome => pq.1 * posteriorQ pStar action pq.2)).sum
+
+structure FirstOrderChoice (Purpose Action Outcome : Type) where
+  pStar : Purpose
+  model : ConditionalModel Action Outcome
+  posteriorQ : Purpose → Action → Outcome → Nat
+  calibrated : ∀ action outcome, model.q action outcome = posteriorQ pStar action outcome
+  d7 : D7Selection model
+
+/- Stage A: the pure-Q evaluator is applied to each action-indexed
+distribution after its outcomes have been labeled with posterior factual Q.
+This is the evaluator-representation theorem; it makes no claim about which
+action is selected. -/
+def pStarQMixture
+    {Purpose Action Outcome : Type} (F : FirstOrderChoice Purpose Action Outcome)
+    (action : Action) : List (Nat × Nat) :=
+  (F.model.predicted action).map
+    (fun pq => (pq.1, F.posteriorQ F.pStar action pq.2))
+
+theorem evaluator_representation
+    {Purpose Action Outcome : Type} (F : FirstOrderChoice Purpose Action Outcome)
+    (E : PureQEvaluator) (action : Action) :
+    E.value (pStarQMixture F action) =
+      conditionalExpectedQ F.pStar F.model F.posteriorQ action := by
+  rw [pureQ_value_eq_weighted_sum]
+  simp only [mixtureValue, pStarQMixture, conditionalExpectedQ, List.map_map]
+  rfl
+
+theorem firstOrderChoice_value_is_conditional_Q
+    {Purpose Action Outcome : Type} (F : FirstOrderChoice Purpose Action Outcome)
+    (action : Action) :
+    prospectiveValue F.model action =
+      conditionalExpectedQ F.pStar F.model F.posteriorQ action := by
+  exact prospectiveValue_is_conditional_pstar_Q F.pStar F.model
+    F.posteriorQ F.calibrated action
+
+theorem firstOrderChoice_is_argmax_of_conditional_Q
+    {Purpose Action Outcome : Type} (F : FirstOrderChoice Purpose Action Outcome) :
+    F.d7.selected ∈ F.model.candidates ∧
+      ∀ action, action ∈ F.model.candidates →
+        conditionalExpectedQ F.pStar F.model F.posteriorQ action ≤
+          conditionalExpectedQ F.pStar F.model F.posteriorQ F.d7.selected := by
+  have hmax := d7_selection_is_argmax F.model F.d7
+  constructor
+  · exact hmax.1
+  · intro action hmem
+    rw [← firstOrderChoice_value_is_conditional_Q F action,
+      ← firstOrderChoice_value_is_conditional_Q F F.d7.selected]
+    exact hmax.2 action hmem
+
+/- Stage C: after stage A identifies the evaluator and stage B
+(`d7_pairwise_exclusion`) excludes each strictly lower candidate, maximality
+is only the set-theoretic description of the surviving selected action. -/
+theorem three_stage_prospective_realization
+    {Purpose Action Outcome : Type} (F : FirstOrderChoice Purpose Action Outcome)
+    (E : PureQEvaluator) :
+    F.d7.selected ∈ F.model.candidates ∧
+      ∀ action, action ∈ F.model.candidates →
+        E.value (pStarQMixture F action) ≤
+          E.value (pStarQMixture F F.d7.selected) := by
+  have hmax := firstOrderChoice_is_argmax_of_conditional_Q F
+  refine ⟨hmax.1, ?_⟩
+  intro action hmem
+  rw [evaluator_representation F E action,
+    evaluator_representation F E F.d7.selected]
+  exact hmax.2 action hmem
+
+def normalizedConditionalQ
+    {Purpose Action Outcome : Type} (F : FirstOrderChoice Purpose Action Outcome)
+    (total : Nat) (positive : 0 < total) (action : Action) :
+    WeightNormalization.Fraction :=
+  WeightNormalization.normalize
+    (conditionalExpectedQ F.pStar F.model F.posteriorQ action) total positive
+
+theorem firstOrderChoice_normalized_order
+    {Purpose Action Outcome : Type} (F : FirstOrderChoice Purpose Action Outcome)
+    (total : Nat) (positive : 0 < total) (action : Action)
+    (mem : action ∈ F.model.candidates) :
+    WeightNormalization.LE
+      (normalizedConditionalQ F total positive action)
+      (normalizedConditionalQ F total positive F.d7.selected) := by
+  apply (WeightNormalization.normalization_preserves_and_reflects_order
+    (conditionalExpectedQ F.pStar F.model F.posteriorQ action)
+    (conditionalExpectedQ F.pStar F.model F.posteriorQ F.d7.selected)
+    total positive).mpr
+  exact (firstOrderChoice_is_argmax_of_conditional_Q F).2 action mem
+
+theorem mixtureValue_is_weighted_sum
+    (q : Nat → Nat) (mixture : List (Nat × Nat)) :
+    mixtureValue q mixture =
+      (mixture.map (fun pq => pq.1 * q pq.2)).sum := rfl
+
+/- A point-mass conditional model is the deterministic special case. -/
+theorem prospectiveValue_point_mass
+    {Action Outcome : Type} (M : ConditionalModel Action Outcome)
+    (a : Action) (q : Action → Outcome → Nat) (outcome : Outcome)
+    (point : M.predicted a = [(1, outcome)]) (same : M.q = q) :
+    prospectiveValue M a = q a outcome := by
+  simp [prospectiveValue, point, same]
+
+/- Deterministic 6/9 instance.  `false` denotes m₆ and `true` denotes m₉;
+  the list is the represented means set, while only `selected` is actual. -/
+def sixNine : ConditionalModel Bool Nat where
+  candidates := [false, true]
+  predicted := fun action => if action then [(1, 9)] else [(1, 6)]
+  q := fun _ n => n
+
+theorem sixNine_values :
+    prospectiveValue sixNine false = 6 ∧
+    prospectiveValue sixNine true = 9 := by
+  simp [prospectiveValue, sixNine]
+
+/-- Any choice satisfying the D7 exclusion bridge in this represented
+6/9 case must select nine. The selected action is not fixed as a premise. -/
+theorem every_dominated_sixNine_choice_selects_nine
+    (D : DominatedChoice sixNine) : D.selected = true := by
+  cases selected : D.selected with
+  | false =>
+      have strict : StrictlyHigher sixNine true D.selected := by
+        simp [StrictlyHigher, prospectiveValue, sixNine, selected]
+      exact False.elim (D.excludes_strictly_lower true (by simp [sixNine]) strict)
+  | true => rfl
+
+/- Regression witness for the superseded L-DEFR wording: a higher selection
+likelihood alone allows a lower-valued means on a particular occasion. The
+revised Paper II uses strict target-ordering for selected means instead. -/
+def moreLikelyToSelectNine (weight : Bool → Nat) : Prop :=
+  weight true > weight false
+
+theorem higher_selection_likelihood_does_not_exclude_six :
+    ∃ weight : Bool → Nat,
+      moreLikelyToSelectNine weight ∧
+      0 < weight false ∧
+      StrictlyHigher sixNine true false := by
+  refine ⟨fun action => if action then 2 else 1, ?_, ?_, ?_⟩
+  · simp [moreLikelyToSelectNine]
+  · decide
+  · simp [StrictlyHigher, prospectiveValue, sixNine]
+
+/- External limitation or implementation noise may change which means is
+physically executed. The dominance theorem constrains `decision.selected`,
+not `executed`. No claim about achievement follows from this record. -/
+structure SelectionAndExecution {Action Outcome : Type}
+    (M : ConditionalModel Action Outcome) where
+  decision : D7Selection M
+  executed : Action
+
+theorem selection_and_execution_preserves_f3
+    {Action Outcome : Type} (M : ConditionalModel Action Outcome)
+    (R : SelectionAndExecution M) (higher : Action)
+    (represented : higher ∈ M.candidates)
+    (strict : StrictlyHigher M higher R.decision.selected) : False :=
+  d7_pairwise_exclusion M R.decision higher represented strict
+
+def nineSelectedSixExecuted : SelectionAndExecution sixNine where
+  decision := {
+    direction := {
+      candidates := [false, true]
+      advances := StrictlyHigher sixNine
+      selected := true
+      represented := by simp
+      respects_strict_order := by
+        intro higher lower _ _ ordered
+        cases higher <;> cases lower <;>
+          simp_all [StrictlyHigher, prospectiveValue, sixNine]
+    }
+    same_candidates := rfl
+    pstar_order_iff := by intros; rfl
+  }
+  executed := false
+
+theorem nine_selected_can_fail_in_execution :
+    nineSelectedSixExecuted.decision.selected = true ∧
+      nineSelectedSixExecuted.executed = false := by
+  decide
+
+end ATI.Reconstruction.ProspectiveDominance

@@ -1,0 +1,6 @@
+'ATI.Reconstruction.T19Chain.T19Setup.final_three_d24' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.T19Estimate.main_of_jointSolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.RespectsReality.WorldModel.estimateOfF_iff_respectsV' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATI.Reconstruction.RespectsReality.WorldModel.EF_max_pstar' depends on axioms: [propext, Classical.choice, Quot.sound]
