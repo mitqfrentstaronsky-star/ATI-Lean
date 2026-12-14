@@ -356,3 +356,40 @@ import ATI
 
 #print axioms ATI.Reconstruction.SurfaceInvariance.diff_eq_support
 #print axioms ATI.Reconstruction.SurfaceInvariance.diff_eq_of_support_subset
+
+-- Full amount per branch (D10a), common by L-FIX (ii), maximal by the joint system (L-JS)
+#print axioms ATI.Reconstruction.FullAmountFirst.j3_of_branch
+#print axioms ATI.Reconstruction.FullAmountFirst.jointSystem_of_branch
+#print axioms ATI.Reconstruction.FullAmountFirst.solution_eq_max
+#print axioms ATI.Reconstruction.FullAmountFirst.solution_chosen_max
+#print axioms ATI.Reconstruction.FullAmountFirst.estimate_eq_max_of_branch
+#print axioms ATI.Reconstruction.FullAmountFirst.indexed_covers_and_saturates
+#print axioms ATI.Reconstruction.FullAmountFirst.indexed_not_common
+#print axioms ATI.Reconstruction.FullAmountFirst.solves_of_max
+#print axioms ATI.Reconstruction.FullAmountFirst.exists_solution
+#print axioms ATI.Reconstruction.FullAmountFirst.estimate_unique
+#print axioms ATI.Reconstruction.FullAmountFirst.below_max_excluded
+#print axioms ATI.Reconstruction.FullAmountFirst.lt_estimate_iff
+#print axioms ATI.Reconstruction.FullAmountFirst.estimate_pos_iff
+#print axioms ATI.Reconstruction.FullAmountFirst.impossible_selects_nothing
+#print axioms ATI.Reconstruction.FullAmountFirst.impossible_not_pos
+#print axioms ATI.Reconstruction.FullAmountFirst.means_not_unique_example
+#print axioms ATI.Reconstruction.FullAmountFirst.example_69
+#print axioms ATI.Reconstruction.FullAmountFirst.containsAll_iff_branchFull
+#print axioms ATI.Reconstruction.FullAmountFirst.world_common
+#print axioms ATI.Reconstruction.FullAmountFirst.world_jointSystem
+#print axioms ATI.Reconstruction.FullAmountFirst.world_estimate_eq_max
+#print axioms ATI.Reconstruction.FullAmountFirst.world_repPossible_iff
+#print axioms ATI.Reconstruction.FullAmountFirst.realized_add_unrealized
+#print axioms ATI.Reconstruction.FullAmountFirst.unrealized_antitone
+#print axioms ATI.Reconstruction.FullAmountFirst.unrealized_nonneg
+#print axioms ATI.Reconstruction.FullAmountFirst.unrealized_end
+#print axioms ATI.Reconstruction.FullAmountFirst.below_not_covering
+#print axioms ATI.Reconstruction.FullAmountFirst.above_all_not_attained
+#print axioms ATI.Reconstruction.FullAmountFirst.clauses_unique
+#print axioms ATI.Reconstruction.FullAmountFirst.jointSystem_of_j1_j2
+#print axioms ATI.Reconstruction.FullAmountFirst.indexed_j1_selects_nothing
+#print axioms ATI.Reconstruction.FullAmountFirst.solution_branchFull
+#print axioms ATI.Reconstruction.FullAmountFirst.containsAll_of_picksMinUnrealized
+#print axioms ATI.Reconstruction.FullAmountFirst.world_estimate_eq_max_of_optimal
+#print axioms ATI.Reconstruction.FullAmountFirst.world_pick_max_of_optimal

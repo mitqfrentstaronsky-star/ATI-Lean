@@ -1,0 +1,628 @@
+Unknown identifier `ATI.Agent.Frame`
+Unknown identifier `ATI.NormativeReflection.fromClosedReflection`
+Unknown identifier `ATI.T19Finite.derive_finite_mass_norm`
+Unknown identifier `ATI.T19Assembly.assemble_with_pending_bridge`
+def ATI.Reconstruction.D16.RootPossibilityNorm.{u, v, i, j} : {State : Type u} →
+  {Goal : Type v} →
+    {Index : Type i} →
+      {Point : Type j} →
+        ATI.Reconstruction.Facts.Frame State Goal Index Point →
+          ATI.Reconstruction.Normative.Layer State → State → Prop :=
+fun {State} {Goal} {Index} {Point} A N x => N.ought x (ATI.Reconstruction.D16.RootConformance A)
+structure ATI.Reconstruction.Facts.Frame.{u, v, i, j} (State : Type u) (Goal : Type v) (Index : Type i)
+  (Point : Type j) : Type (max (max (max i j) u) v)
+number of parameters: 4
+fields:
+  ATI.Reconstruction.Facts.Frame.operative : State → Goal → Prop
+  ATI.Reconstruction.Facts.Frame.root : State → Goal → Prop
+  ATI.Reconstruction.Facts.Frame.independent : State → Goal → Prop
+  ATI.Reconstruction.Facts.Frame.faithful : State → Goal → Prop
+  ATI.Reconstruction.Facts.Frame.incompatible : State → Goal → Goal → Prop
+  ATI.Reconstruction.Facts.Frame.history : ATI.TargetHistory.Frame Index Point Goal
+  ATI.Reconstruction.Facts.Frame.afterGeneration : Goal → Index → Prop
+  ATI.Reconstruction.Facts.Frame.root_iff : ∀ (x : State) (p : Goal),
+      self.root x p ↔ self.operative x p ∧ self.independent x p
+  ATI.Reconstruction.Facts.Frame.purpose_requires_fidelity : ∀ (x : State) (p : Goal),
+      self.operative x p → self.faithful x p
+  ATI.Reconstruction.Facts.Frame.conflict_excludes_joint_fidelity : ∀ (x : State) (p q : Goal),
+      self.incompatible x p q → ¬(self.faithful x p ∧ self.faithful x q)
+constructor:
+  ATI.Reconstruction.Facts.Frame.mk.{u, v, i, j} {State : Type u} {Goal : Type v} {Index : Type i} {Point : Type j}
+    (operative root independent faithful : State → Goal → Prop) (incompatible : State → Goal → Goal → Prop)
+    (history : ATI.TargetHistory.Frame Index Point Goal) (afterGeneration : Goal → Index → Prop)
+    (root_iff : ∀ (x : State) (p : Goal), root x p ↔ operative x p ∧ independent x p)
+    (purpose_requires_fidelity : ∀ (x : State) (p : Goal), operative x p → faithful x p)
+    (conflict_excludes_joint_fidelity :
+      ∀ (x : State) (p q : Goal), incompatible x p q → ¬(faithful x p ∧ faithful x q)) :
+    ATI.Reconstruction.Facts.Frame State Goal Index Point
+structure ATI.Reconstruction.D16.ClausesAt.{u, v, i, j} {State : Type u} {Goal : Type v} {Index : Type i}
+  {Point : Type j} (A : ATI.Reconstruction.Facts.Frame State Goal Index Point)
+  (N : ATI.Reconstruction.Normative.Layer State) (R : ATI.Reconstruction.D16.Reflection State Goal)
+  (identifiedConflict : State → Goal → Goal → Prop) (x : State) : Prop
+number of parameters: 9
+fields:
+  ATI.Reconstruction.D16.ClausesAt.purpose_bearing : ATI.Reconstruction.Facts.PurposeBearing A x
+  ATI.Reconstruction.D16.ClausesAt.generation_capacity : ATI.Reconstruction.D16.GenerationCapacity A N R x
+  ATI.Reconstruction.D16.ClausesAt.no_identified_root_conflict : ∀ (p q : Goal),
+      identifiedConflict x p q → ¬(A.root x p ∧ A.root x q)
+  ATI.Reconstruction.D16.ClausesAt.root_possibility_norm : ATI.Reconstruction.D16.RootPossibilityNorm A N x
+constructor:
+  ATI.Reconstruction.D16.ClausesAt.mk.{u, v, i, j} {State : Type u} {Goal : Type v} {Index : Type i} {Point : Type j}
+    {A : ATI.Reconstruction.Facts.Frame State Goal Index Point} {N : ATI.Reconstruction.Normative.Layer State}
+    {R : ATI.Reconstruction.D16.Reflection State Goal} {identifiedConflict : State → Goal → Goal → Prop} {x : State}
+    (purpose_bearing : ATI.Reconstruction.Facts.PurposeBearing A x)
+    (generation_capacity : ATI.Reconstruction.D16.GenerationCapacity A N R x)
+    (no_identified_root_conflict : ∀ (p q : Goal), identifiedConflict x p q → ¬(A.root x p ∧ A.root x q))
+    (root_possibility_norm : ATI.Reconstruction.D16.RootPossibilityNorm A N x) :
+    ATI.Reconstruction.D16.ClausesAt A N R identifiedConflict x
+theorem ATI.Reconstruction.D16.completed_reflection_operationalizes_norm.{u, v, i, j} : ∀ {State : Type u}
+  {Goal : Type v} {Index : Type i} {Point : Type j} (A : ATI.Reconstruction.Facts.Frame State Goal Index Point)
+  (N : ATI.Reconstruction.Normative.Layer State) (R : ATI.Reconstruction.D16.Reflection State Goal) (x y : State)
+  (p : Goal),
+  ATI.Reconstruction.D16.CompletedReflection A N R x y →
+    ATI.Reconstruction.D16.ShouldPursue A N x p → R.recognizes x p → A.operative y p :=
+fun {State} {Goal} {Index} {Point} A N R x y p hc hn hr => hc.right p ⟨hn, hr⟩
+theorem ATI.Reconstruction.D16.completed_independent_purpose_excludes_conflicting_root.{u, v, i, j} : ∀ {State : Type u}
+  {Goal : Type v} {Index : Type i} {Point : Type j} (A : ATI.Reconstruction.Facts.Frame State Goal Index Point)
+  (N : ATI.Reconstruction.Normative.Layer State) (R : ATI.Reconstruction.D16.Reflection State Goal) (x y : State)
+  (p q : Goal),
+  ATI.Reconstruction.D16.CompletedReflection A N R x y →
+    ATI.Reconstruction.D16.Ready A N R x p → A.independent y p → A.incompatible y p q → ¬A.root y q :=
+fun {State} {Goal} {Index} {Point} A N R x y p q hc hr hi conflict hq =>
+  have hp := ATI.Reconstruction.D16.operative_independent_is_root A y p (hc.right p hr) hi;
+  ATI.Reconstruction.Facts.incompatible_roots_excluded A y p q conflict ⟨hp, hq⟩
+'ATI.Reconstruction.Normative.ought_equivalent' depends on axioms: [propext, Quot.sound]
+'ATI.Reconstruction.Facts.root_is_operative' does not depend on any axioms
+'ATI.Reconstruction.Facts.incompatible_roots_excluded' does not depend on any axioms
+'ATI.Reconstruction.D16.root_norm_iff_ought_no_impossible_root' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATI.Reconstruction.D16.completed_reflection_operationalizes_norm' does not depend on any axioms
+'ATI.Reconstruction.D16.operative_independent_is_root' does not depend on any axioms
+'ATI.Reconstruction.D16.completed_independent_purpose_excludes_conflicting_root' does not depend on any axioms
+'ATI.Reconstruction.Models.ought_does_not_imply_actual_root_conformity' depends on axioms: [propext]
+'ATI.Reconstruction.Models.capacity_does_not_imply_present_uptake' does not depend on any axioms
+'ATI.Reconstruction.Models.before_is_not_a_completed_fixed_point' does not depend on any axioms
+'ATI.Reconstruction.Models.pointwise_clauses_do_not_assert_actual_compliance' depends on axioms: [propext]
+'ATI.Reconstruction.Models.not_every_possible_purpose_is_held_or_required' does not depend on any axioms
+'ATI.Reconstruction.Models.compliant_roots_can_be_retained_without_inventing_a_conflict' does not depend on any axioms
+'ATI.Reconstruction.Models.failure_has_zero_Q_not_zero_M_or_no_purpose' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATI.PaperI.Mereology.no_internal_whole_self_edge' does not depend on any axioms
+'ATI.PaperI.History.erasing_constituent_changes_identity' does not depend on any axioms
+'ATI.PaperI.Causality.cone_idempotent' does not depend on any axioms
+'ATI.PaperI.Causality.cone_union' does not depend on any axioms
+'ATI.PaperI.Causality.cone_cover' does not depend on any axioms
+'ATI.PaperI.FiniteMeasure.amount_independent_of_enumeration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.PaperI.FiniteMeasure.fresh_extension_increases_amount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.PaperI.FiniteMeasure.duplicate_occurrence_overcounts' depends on axioms: [propext]
+'ATI.Reconstruction.Achievement.roots_require_joint_realization' depends on axioms: [propext, Quot.sound]
+'ATI.Reconstruction.AchievementModels.joint_obligation_does_not_assert_current_success' depends on axioms: [propext,
+ Quot.sound]
+'ATI.Reconstruction.AchievementModels.joint_success_does_not_require_simultaneous_targets' does not depend on any axioms
+'ATI.Reconstruction.WindowCoverage.root_windows_cover_universe_events' does not depend on any axioms
+'ATI.Reconstruction.WindowCoverage.finite_covered_amount_eq_universe_amount' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATI.Reconstruction.Lifecycle.past_persists' does not depend on any axioms
+'ATI.Reconstruction.Lifecycle.resolved_purpose_is_not_current_root' does not depend on any axioms
+'ATI.Reconstruction.Lifecycle.successful_roots_cover_universe_history' does not depend on any axioms
+'ATI.Reconstruction.AchievementModels.completed_goals_are_past' does not depend on any axioms
+'ATI.Reconstruction.HistoricalRoots.finite_complete_history_jointly_required' depends on axioms: [propext, Quot.sound]
+'ATI.Reconstruction.HistoricalRootsModels.later_root_selected_while_not_current' depends on axioms: [propext]
+'ATI.Reconstruction.HistoricalRootsModels.earlier_event_not_covered_by_possible_root_windows' depends on axioms: [propext,
+ Quot.sound]
+'ATI.PaperI.FiniteMeasure.filtered_total_eq_iff_all_events_present' depends on axioms: [propext, Quot.sound]
+'ATI.Reconstruction.FiniteClosureContent.all_achieved_iff_full_amount' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATI.Reconstruction.FiniteClosureContent.finite_root_obligations_require_full_amount' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATI.Reconstruction.HistoricalClosure.finite_historical_norm_requires_universe_closure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATI.Reconstruction.FiniteClosureModels.numeric_obligation_does_not_assert_present_completion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATI.Reconstruction.T19.derive_universe_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.T19.derivation_sound' depends on axioms: [propext, Quot.sound]
+'ATI.Reconstruction.T19.t19_after_completed_independent_reflection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATI.Reconstruction.T19Cases.forget' does not depend on any axioms
+'ATI.Reconstruction.T19Cases.derive_without_self_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.T19Cases.historical_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.T19Cases.closure_absorbs_equivalent_purpose' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATI.Reconstruction.Facts.possible_has_target_occurrence' does not depend on any axioms
+'ATI.Reconstruction.HistoricalRoots.token_impossible_root_excluded' does not depend on any axioms
+'ATI.Reconstruction.HistoricalRootsModels.prebirth_occurrence_does_not_make_token_possible' depends on axioms: [propext,
+ Quot.sound]
+'ATI.Reconstruction.FiniteResolution.least_of_candidates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.FiniteResolution.eligible_has_resolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.SelfClosure.fixed_iff_possible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.SelfClosure.expansion_idempotent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.SelfClosure.distinct_fixed_points' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.SelfClosure.fixed_does_not_mean_already_achieved' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATI.Reconstruction.DirectGeneration.t19_enters_directly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.DirectGeneration.joint_iff_amount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.DirectGeneration.singleton_self_root_possible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATI.Reconstruction.DirectGeneration.singleton_bootstrap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.DirectGeneration.same_closure_unique_content' does not depend on any axioms
+'ATI.Reconstruction.ClosureDichotomy.selected_amount_incomplete_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATI.Reconstruction.ClosureDichotomy.selected_roots_complete_at_terminal' does not depend on any axioms
+'ATI.Reconstruction.ClosureDichotomy.terminal_failure_has_impossible_root' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATI.Reconstruction.ClosureDichotomy.possible_original_closure_is_amount' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATI.Reconstruction.ClosureDichotomy.original_closure_dichotomy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATI.Reconstruction.ClosureDichotomy.o0_regime_has_unique_closure_content' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATI.Reconstruction.FixedPoint.snapshot_roots_iff' depends on axioms: [Classical.choice]
+'ATI.Reconstruction.FixedPoint.impossible_root_forces_change' does not depend on any axioms
+'ATI.Reconstruction.FixedPoint.retained_closure_is_amount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.FixedPoint.fixed_configuration_contains_unique_closure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATI.Reconstruction.FixedPoint.regeneration_forces_change' does not depend on any axioms
+'ATI.Reconstruction.FixedPointModels.abandoned_impossible_root_stays_in_history' depends on axioms: [propext,
+ Classical.choice]
+'ATI.Reconstruction.FixedPointModels.retained_configuration_conforms_despite_past_failure' depends on axioms: [propext]
+'ATI.Reconstruction.FixedPointModels.repairing_impossible_root_changes_root_configuration' depends on axioms: [propext,
+ Classical.choice]
+'ATI.Reconstruction.ContentConvergence.completed_stage_content' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATI.Reconstruction.ContentConvergence.content_stable_after_first_revision' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATI.Reconstruction.ContentConvergence.finite_run_content_stable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATI.Reconstruction.IntegrationAudit.realized_is_past' does not depend on any axioms
+'ATI.Reconstruction.IntegrationAudit.satisfied_content_cannot_generate_active_root' does not depend on any axioms
+'ATI.Reconstruction.IntegrationAudit.universal_generation_conflicts_with_lifecycle' does not depend on any axioms
+'ATI.Reconstruction.LifecycleModel.active_then_past' does not depend on any axioms
+'ATI.Reconstruction.LifecycleModel.generated_numeric_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.LifecycleModel.old_generation_fails_in_nonempty_core' depends on axioms: [propext, Quot.sound]
+'ATI.Reconstruction.StandingNorms.satisfied_is_dormant' does not depend on any axioms
+'ATI.Reconstruction.StandingNorms.violation_reactivates' does not depend on any axioms
+'ATI.Reconstruction.StandingNorms.derepresentation_can_preserve_response' does not depend on any axioms
+'ATI.Reconstruction.StandingNorms.t19_standing_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.StandingNorms.binding_persists_along_run' does not depend on any axioms
+'ATI.Reconstruction.StandingModel.unified_system_is_nonempty' depends on axioms: [propext, Quot.sound]
+'ATI.Reconstruction.StandingModel.derived_content_classification' depends on axioms: [propext, Quot.sound]
+'ATI.Reconstruction.StandingModel.de_represented_but_still_pursued' depends on axioms: [propext, Quot.sound]
+'ATI.Reconstruction.StandingModel.completed_token_is_past_but_norm_remains' depends on axioms: [propext, Quot.sound]
+'ATI.Reconstruction.StandingModel.highest_norm_is_binding_without_an_active_task' depends on axioms: [propext,
+ Quot.sound]
+'ATI.Reconstruction.StandingModel.standing_joint_content' depends on axioms: [propext, Quot.sound]
+'ATI.Reconstruction.StandingModel.goal_is_numeric_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.StandingModel.numeric_completion_survives_derepresentation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATI.Reconstruction.StandingRecurrenceModel.restoration_sound' depends on axioms: [propext]
+'ATI.Reconstruction.StandingRecurrenceModel.response' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.StandingRecurrenceModel.dormant_then_active_then_dormant_then_active' depends on axioms: [propext]
+'ATI.Reconstruction.StandingRecurrenceModel.new_task_without_reviving_old_token' depends on axioms: [propext]
+'ATI.Reconstruction.ProspectiveChoice.better_available_excludes' depends on axioms: [propext, Quot.sound]
+'ATI.Reconstruction.ProspectiveChoice.nine_is_unique_optimal' depends on axioms: [propext, Quot.sound]
+'ATI.Reconstruction.ProspectiveChoice.successful_six_remains_normatively_excluded' depends on axioms: [propext,
+ Quot.sound]
+'ATI.Reconstruction.ProspectiveChoice.both_branches_complete_their_own_actual_window' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATI.Reconstruction.TargetContentAudit.completion_accepts_six' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATI.Reconstruction.TargetContentAudit.completion_accepts_nine' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATI.Reconstruction.TargetContentAudit.no_equivalence_to_six_rejecting_goal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATI.Reconstruction.TargetContentAudit.positive_weight_content_is_unchanged' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATI.Reconstruction.TargetContentAudit.six_and_nine_totals_have_same_encoded_target' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATI.Reconstruction.TargetContentAudit.every_current_t19_conclusion_holds_at_completion' depends on axioms: [propext,
+ Quot.sound]
+'ATI.Reconstruction.TargetContentAudit.no_current_derivation_of_goal_rejecting_completion' depends on axioms: [propext,
+ Quot.sound]
+'ATI.Reconstruction.D7Action.destroying_means_cannot_be_selected' does not depend on any axioms
+'ATI.Reconstruction.D7Action.selected_condition_holds_if_prediction_correct' does not depend on any axioms
+'ATI.Reconstruction.D7Action.root_cannot_select_destroyer' does not depend on any axioms
+'ATI.Reconstruction.D7Action.predicted_achievement_prevents_destruction' does not depend on any axioms
+'ATI.Reconstruction.D7Action.reach_nine_excludes_six' does not depend on any axioms
+'ATI.Reconstruction.D7Action.reach_nine_has_a_witness' does not depend on any axioms
+'ATI.Reconstruction.D7Action.closure_allows_six_under_means_constraint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATI.Reconstruction.D7Action.no_necessary_condition_of_old_target_can_reject_six' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATI.Reconstruction.D7Action.means_constraint_does_not_force_success' does not depend on any axioms
+'ATI.Reconstruction.ChoiceFeedbackAudit.succeeds_iff' does not depend on any axioms
+'ATI.Reconstruction.ChoiceFeedbackAudit.joint_target_iff' does not depend on any axioms
+'ATI.Reconstruction.ChoiceFeedbackAudit.selector_attains_when_represented_target_exists' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATI.Reconstruction.ChoiceFeedbackAudit.feedback_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.ChoiceFeedbackAudit.each_solution_has_exactly_one_successful_path' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATI.Reconstruction.ChoiceFeedbackAudit.solution_respects_goal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATI.Reconstruction.ChoiceFeedbackAudit.six_solution_checks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.ChoiceFeedbackAudit.feedback_changes_target_content' depends on axioms: [propext]
+'ATI.Reconstruction.FixedPurposeSemantics.same_target_preserves_record' does not depend on any axioms
+'ATI.Reconstruction.FixedPurposeSemantics.record_equivalence_recovers_target_with_coverage' does not depend on any axioms
+'ATI.Reconstruction.FixedPurposeSemantics.same_record_does_not_mean_same_target' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATI.Reconstruction.FixedPurposeSemantics.zero_nine_record_loses_distinction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATI.Reconstruction.FixedPurposeSemantics.no_recovery_from_record_alone' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATI.Reconstruction.FixedPurposeSemantics.established_is_required' depends on axioms: [propext, Quot.sound]
+'ATI.Reconstruction.FixedPurposeSemantics.fixed_purpose_excludes_action' does not depend on any axioms
+'ATI.Reconstruction.PurposeStructure.equivalent_preserves_governance' does not depend on any axioms
+'ATI.Reconstruction.PurposeStructure.equivalent_preserves_record' does not depend on any axioms
+'ATI.Reconstruction.PurposeStructure.selected_preserves_condition' does not depend on any axioms
+'ATI.Reconstruction.PurposeStructure.cannot_select_destroying_token' does not depend on any axioms
+'ATI.Reconstruction.PurposeStructure.reexpress_equivalent' does not depend on any axioms
+'ATI.Reconstruction.PurposeStructure.joint_governance' does not depend on any axioms
+'ATI.Reconstruction.PurposeStructure.family_governance' does not depend on any axioms
+'ATI.Reconstruction.PurposeT19.held_root_governs' does not depend on any axioms
+'ATI.Reconstruction.PurposeT19.family_target_is_numeric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.PurposeT19.numeric_preserves_full_purpose' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATI.Reconstruction.PurposeT19.numeric_preserves_governance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.PurposeT19.numeric_target_derived' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.PurposeT19.numeric_excludes_root_destroyer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATI.Reconstruction.PurposeModel.root_governs' depends on axioms: [propext, Quot.sound]
+'ATI.Reconstruction.PurposeModel.numeric_governs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.PurposeModel.numeric_is_derived' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.PurposeModel.selected_token_has_direction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATI.Reconstruction.PurposeModel.joint_interface_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.PurposeSelfReference.reference_reads_same_full_purpose' does not depend on any axioms
+'ATI.Reconstruction.PurposeSelfReference.reference_preserves_actual_governance' does not depend on any axioms
+'ATI.Reconstruction.PurposeSelfReference.self_reference_excludes_selection' does not depend on any axioms
+'ATI.Reconstruction.NineSixCognition.first_step_references_own_purpose' does not depend on any axioms
+'ATI.Reconstruction.NineSixCognition.same_purpose_read_before_either_conditional' does not depend on any axioms
+'ATI.Reconstruction.NineSixCognition.conditionals_are_cognitive_facts_not_occurrences' does not depend on any axioms
+'ATI.Reconstruction.NineSixCognition.conditional_amount_is_correct' does not depend on any axioms
+'ATI.Reconstruction.NineSixCognition.only_selected_referent_occurs' does not depend on any axioms
+'ATI.Reconstruction.NineSixCognition.cognitive_prefix_does_not_determine_choice' does not depend on any axioms
+'ATI.Reconstruction.NineSixCognition.fixed_purpose_self_inference' does not depend on any axioms
+'ATI.Reconstruction.NineSixCognition.normative_exclusion_then_factual_classification' does not depend on any axioms
+'ATI.Reconstruction.PurposeSelfReferenceModel.own_derived_purpose' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATI.Reconstruction.PurposeSelfReferenceModel.referenced_norm_has_actual_direction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATI.Reconstruction.NineSixCognition.no_selection_before_reference_finishes' does not depend on any axioms
+'ATI.Reconstruction.NineSixCognition.d7_uses_the_actual_representation_stage' does not depend on any axioms
+'ATI.Reconstruction.GoalProgress.target_iff_full' depends on axioms: [propext, Quot.sound]
+'ATI.Reconstruction.GoalProgress.unfinished_is_strictly_below_full' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATI.Reconstruction.GoalProgress.goal_obligation_is_full_progress_obligation' depends on axioms: [propext, Quot.sound]
+'ATI.Reconstruction.GoalProgress.completed_results_have_same_magnitude' depends on axioms: [propext, Quot.sound]
+'ATI.Reconstruction.GoalProgress.different_successful_magnitudes_block_representation' depends on axioms: [propext,
+ Quot.sound]
+'ATI.Reconstruction.GoalProgress.target_iff_maximal_represented' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATI.Reconstruction.WeakDominanceFoundation.weak_admits_iff_represented' does not depend on any axioms
+'ATI.Reconstruction.WeakDominanceFoundation.weakD7AnySelection' does not depend on any axioms
+'ATI.Reconstruction.WeakDominanceFoundation.weak_constraint_channel_inert' depends on axioms: [propext, Quot.sound]
+'ATI.Reconstruction.WeakDominanceFoundation.stop_no_justified_prerequisite_rejection' does not depend on any axioms
+'ATI.Reconstruction.WeakDominanceFoundation.stop_admitted' does not depend on any axioms
+'ATI.Reconstruction.WeakDominanceFoundation.threshold_rejects_zero' does not depend on any axioms
+'ATI.Reconstruction.WeakDominanceFoundation.threshold_accepts_six' does not depend on any axioms
+'ATI.Reconstruction.WeakDominanceFoundation.threshold_accepts_nine' does not depend on any axioms
+'ATI.Reconstruction.PreChoiceMechanism.implementedDominance' does not depend on any axioms
+'ATI.Reconstruction.PreChoiceMechanism.executed_program_governs' does not depend on any axioms
+'ATI.Reconstruction.PreChoiceMechanism.old_interface_allows_globally_inert_purpose' does not depend on any axioms
+'ATI.Reconstruction.WeakDominanceRegression.station_does_not_force_detour' does not depend on any axioms
+'ATI.Reconstruction.WeakDominanceRegression.compliant_prediction_can_fail_in_fact' does not depend on any axioms
+'ATI.Reconstruction.WeakDominanceRegression.nonempty_constraint_does_not_force_maximum' does not depend on any axioms
+'ATI.Reconstruction.NonVacuity.no_d7nv_weak_pstar' does not depend on any axioms
+'ATI.Reconstruction.NonVacuity.station_nonvacuous' does not depend on any axioms
+'ATI.Reconstruction.NonVacuity.d7nv_does_not_force_maximum' does not depend on any axioms
+'ATI.Reconstruction.NonVacuity.actual_amount_passes_nonvacuity' does not depend on any axioms
+'ATI.Reconstruction.NonVacuity.actual_amount_accepts_actual_selection' does not depend on any axioms
+'ATI.Reconstruction.NonVacuity.actual_amount_fails_prechoice' does not depend on any axioms
+'ATI.Reconstruction.CommonFullAmount.max_of_bound_and_saturation' does not depend on any axioms
+'ATI.Reconstruction.CommonFullAmount.pick_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.CommonFullAmount.faithful_iff_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.CommonFullAmount.estimate_ge_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.LMCAdditive.additive_eval_eq_expectation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.RatchetWindow.windowed_pick_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.PStarEndpointProof.pstarEnd_eq_tauR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.ATIT19Bridge.marginal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.ATIT19Bridge.coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.ATIT19Main.t19_end_to_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.PStarSocial.tell_ge_suppress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.PStarSocial.no_gain_from_suppression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.PStarSocial.myopic_stall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.PStarSocial.stall_but_plan_pays' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.PStarSocial.indistinguishable' depends on axioms: [Quot.sound]
+'ATI.Reconstruction.PStarSocial.defer_frontier' depends on axioms: [propext, Quot.sound]
+'ATI.Reconstruction.PStarInfluence.frontier_ge_of_influence' depends on axioms: [propext, Quot.sound]
+'ATI.Reconstruction.PStarInfluence.frontiers_equal' does not depend on any axioms
+'ATI.Reconstruction.PStarCatchUp.chain_catch_up' depends on axioms: [propext, Quot.sound]
+'ATI.Reconstruction.PStarCatchUp.chain_reaches_final' depends on axioms: [propext, Quot.sound]
+'ATI.Reconstruction.PStarCatchUp.chain_lag' depends on axioms: [propext, Quot.sound]
+'ATI.Reconstruction.MetaReflectionStopping.continuation_strictly_worse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATI.Reconstruction.MetaReflectionStopping.continuation_no_better' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATI.Reconstruction.MetaReflectionStopping.uniform_finite_stopping' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATI.Reconstruction.MetaReflectionStopping.depth_bound_of_noninferior' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATI.Reconstruction.MetaReflectionStopping.bounded_profile_without_optimal_depth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATI.Reconstruction.MetaReflectionStopping.margin_of_separated_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATI.Reconstruction.MetaReflectionStopping.acquisition_strictly_worse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATI.Reconstruction.MetaReflectionStopping.refinement_strictly_worse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATI.Reconstruction.MetaReflectionBounds.bounds_of_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.MetaReflectionBounds.strict_order_of_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATI.Reconstruction.MetaReflectionBounds.strict_order_iff_separated' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATI.Reconstruction.MetaReflectionBounds.reuse_strict_certificate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATI.Reconstruction.MetaReflectionBounds.sufficient_information' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATI.Reconstruction.EpistemicFormation.no_identification_of_reversal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATI.Reconstruction.EpistemicFormation.ten_five_twenty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.EpistemicFormation.robust_strict_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.EpistemicFormation.bounds_of_refinement' does not depend on any axioms
+'ATI.Reconstruction.EpistemicFormation.tight_bounds_of_refinement' does not depend on any axioms
+'ATI.Reconstruction.EpistemicFormation.maximal_iff_of_preserved_order' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATI.Reconstruction.FiniteInformationValue.signal_distribution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATI.Reconstruction.FiniteInformationValue.posterior_distribution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATI.Reconstruction.FiniteInformationValue.weighted_gap_eq_posterior' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATI.Reconstruction.FiniteInformationValue.gross_eq_adaptive_gain' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATI.Reconstruction.FiniteInformationValue.weighted_gap_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATI.Reconstruction.FiniteInformationValue.gross_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.FiniteInformationValue.net_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.FiniteInformationValue.acquire_of_positive_lower_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATI.Reconstruction.FiniteInformationValue.example_gross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.FiniteInformationValue.example_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.FiniteInformationValue.example_robust' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.D24InformationFormation.localValue_eq_D24' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATI.Reconstruction.D24InformationFormation.observation_split' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATI.Reconstruction.D24InformationFormation.interval_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.D24InformationFormation.frontier_le_iff' depends on axioms: [propext, Quot.sound]
+'ATI.Reconstruction.D24InformationFormation.example_generated' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATI.Reconstruction.PhysicalInformationTransition.branches_normalized' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATI.Reconstruction.PhysicalInformationTransition.branches_nonnegative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATI.Reconstruction.PhysicalInformationTransition.process_readout' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATI.Reconstruction.PhysicalInformationTransition.complete_cut_iff' depends on axioms: [propext, Quot.sound]
+'ATI.Reconstruction.PhysicalInformationTransition.common_tail_order' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATI.Reconstruction.PhysicalInformationTransition.two_layers_example' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATI.Reconstruction.PhysicalInformationTransition.zero_block_example' depends on axioms: [propext, Quot.sound]
+'ATI.Reconstruction.PhysicalInformationTransition.zero_ordinary_gap_does_not_bound_observation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATI.Reconstruction.PhysicalInformationTransition.check_tradeoff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATI.Reconstruction.EndogenousInformationChoice.spent_fuel_decreases' depends on axioms: [propext, Quot.sound]
+'ATI.Reconstruction.EndogenousInformationChoice.physical_step_bound' depends on axioms: [propext, Quot.sound]
+'ATI.Reconstruction.EndogenousInformationChoice.finite_max_exists' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATI.Reconstruction.EndogenousInformationChoice.values_initial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATI.Reconstruction.EndogenousInformationChoice.values_late' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.EndogenousInformationChoice.late_stop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.EndogenousInformationChoice.exact_loses_to_coarse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATI.Reconstruction.LocalWindowFixity.same_maximizers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.LocalWindowFixity.maximum_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.LocalWindowFixity.generated_window_solution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATI.Reconstruction.LocalWindowFixity.full_value_not_identified' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATI.Reconstruction.LocalWindowFixity.full_denominator_positive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATI.Reconstruction.LocalWindowFixity.shifted_ratio_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.LocalWindowFixity.unformed_D24_completions' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATI.Reconstruction.LocalWindowFixity.enumerate_complete' depends on axioms: [propext, Quot.sound]
+'ATI.Reconstruction.LocalWindowFixity.enumerate_sound' depends on axioms: [propext, Quot.sound]
+'ATI.Reconstruction.LocalWindowFixity.finite_example_count' does not depend on any axioms
+'ATI.Reconstruction.FiniteFrontier.inv_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.FiniteFrontier.support_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.FiniteFrontier.end_le_Hstar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.FiniteFrontier.zero_beyond' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.FiniteFrontier.minimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.FiniteFrontier.windowDiff_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.FrontierLaw.rank_fixed_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.FrontierLaw.sign_fixed_of_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.FrontierLaw.rankFrontier_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.FrontierLaw.rankFrontier_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.FrontierLaw.A_two_reversed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.FrontierLaw.A_rankStable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.FrontierLaw.B_rankFrontier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.FrontierLaw.B_rankStable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.FrontierLaw.dC_no_rankFrontier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.ReflectionTower.levels_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.ReflectionTower.height_le' depends on axioms: [propext, Quot.sound]
+'ATI.Reconstruction.ReflectionTower.depth_bound' depends on axioms: [propext, Quot.sound]
+'ATI.Reconstruction.ReflectionTower.exists_least_sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.ReflectionTower.best_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.ReflectionTower.eventually_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.ReflectionTower.cycle_fixed' does not depend on any axioms
+'ATI.Reconstruction.ReflectionTower.fixed_of_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.CompletionContent.atInfinity_iff_never' depends on axioms: [propext]
+'ATI.Reconstruction.CompletionContent.atInfinity_not_realizationRelevant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATI.Reconstruction.CompletionContent.always_not_realizationRelevant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATI.Reconstruction.EbitForm.term_ge_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.EbitForm.ebit_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.EbitForm.ebit_ge_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.EbitForm.ebit_eq_logb_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.EbitForm.logb_27' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.EbitForm.ceil_logb_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.EbitForm.ceil_logb_27' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.EbitForm.rounding_not_additive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.EbitForm.values_bounded_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.EbitForm.ebitValue_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.EventPairing.pairing_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.EventPairing.pairing_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.EventPairing.pairing_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.RatchetFinite.completes_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.RatchetFinite.not_completes_of_cofinal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.RatchetFinite.frontier_le_tauR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.RatchetFinite.objects_within_tauR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.RatchetFinite.ratchet_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.RatchetFinite.ratchet_le_tauR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.RatchetFinite.tauR_eq_ratchet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.RatchetFinite.tauR_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.RatchetFinite.update_stop' does not depend on any axioms
+'ATI.Reconstruction.RatchetFinite.optimal_strategy_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.RatchetFinite.frontier_finite_regardless' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.PolicyFinite.decisions_finite_of_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.PolicyFinite.best_policy_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.SurfaceInvariance.diff_eq_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.SurfaceInvariance.diff_eq_of_support_subset' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATI.Reconstruction.FullAmountFirst.j3_of_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.FullAmountFirst.jointSystem_of_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.FullAmountFirst.solution_eq_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.FullAmountFirst.solution_chosen_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.FullAmountFirst.estimate_eq_max_of_branch' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATI.Reconstruction.FullAmountFirst.indexed_covers_and_saturates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATI.Reconstruction.FullAmountFirst.indexed_not_common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.FullAmountFirst.solves_of_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.FullAmountFirst.exists_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.FullAmountFirst.estimate_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.FullAmountFirst.below_max_excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.FullAmountFirst.lt_estimate_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.FullAmountFirst.estimate_pos_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.FullAmountFirst.impossible_selects_nothing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATI.Reconstruction.FullAmountFirst.impossible_not_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.FullAmountFirst.means_not_unique_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.FullAmountFirst.example_69' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.FullAmountFirst.containsAll_iff_branchFull' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATI.Reconstruction.FullAmountFirst.world_common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.FullAmountFirst.world_jointSystem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.FullAmountFirst.world_estimate_eq_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.FullAmountFirst.world_repPossible_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.FullAmountFirst.realized_add_unrealized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.FullAmountFirst.unrealized_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.FullAmountFirst.unrealized_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.FullAmountFirst.unrealized_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.FullAmountFirst.below_not_covering' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.FullAmountFirst.above_all_not_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.FullAmountFirst.clauses_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.FullAmountFirst.jointSystem_of_j1_j2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.FullAmountFirst.indexed_j1_selects_nothing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATI.Reconstruction.FullAmountFirst.solution_branchFull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATI.Reconstruction.FullAmountFirst.containsAll_of_picksMinUnrealized' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATI.Reconstruction.FullAmountFirst.world_estimate_eq_max_of_optimal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATI.Reconstruction.FullAmountFirst.world_pick_max_of_optimal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
