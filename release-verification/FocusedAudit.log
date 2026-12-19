@@ -1,7 +1,0 @@
-'ATI.Reconstruction.ATIT19Main.t19_end_to_end' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ATI.Reconstruction.FullAmountSemantics.pick_max_of_full_amount_pos' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'ATI.Reconstruction.RespectsReality.WorldModel.RespectsRealityPos' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]

@@ -1,4 +1,6 @@
 import ATI
+import T19SignalDecision
+import T19BalancedPositive
 
 -- Check that removed experimental T19 conclusions are not silently imported.
 #check_failure ATI.Agent.Frame
@@ -393,3 +395,41 @@ import ATI
 #print axioms ATI.Reconstruction.FullAmountFirst.containsAll_of_picksMinUnrealized
 #print axioms ATI.Reconstruction.FullAmountFirst.world_estimate_eq_max_of_optimal
 #print axioms ATI.Reconstruction.FullAmountFirst.world_pick_max_of_optimal
+#print axioms ATI.Reconstruction.GeneratedPStarClosure.finite_old_closure_implies_pstar_indicator_one
+#print axioms ATI.Reconstruction.T19Chain.FiniteClosureWitness.chi_eq_one
+#print axioms ATI.Reconstruction.T19Chain.pstar_d24_eq_expected_M
+#print axioms ATI.Reconstruction.PStarFixedContent.toWitness_content
+#print axioms ATI.Reconstruction.PStarFixedContent.witness_target_eq_fixed
+#print axioms ATI.Reconstruction.PStarFixedContent.fixed_chi_eq_one
+#print axioms ATI.Reconstruction.PStarFixedContent.fixed_pstar_d24_eq_expected_M
+#print axioms ATI.Reconstruction.PStarFixedContent.branches_share_content
+#print axioms ATI.Reconstruction.PStarFixedContent.sameRule_of_fixed
+#print axioms ATI.Reconstruction.PStarFixedContent.fixed_qhat_eq_expected_window_M
+
+-- Remaining Paper II references, including the signal and source-closure results.
+#print axioms ATI.Reconstruction.HistoricalReversal.Process.SourceClosure.closure_partial
+#print axioms ATI.Reconstruction.HistoricalReversal.Process.SourceClosure.license_from_purpose
+#print axioms ATI.Reconstruction.HistoricalReversal.Process.SourceClosure.refusal_from_purpose
+#print axioms ATI.Reconstruction.HistoricalReversal.Process.SourceClosure.genesis_free
+#print axioms ATI.Reconstruction.HistoricalReversal.Process.SourceClosure.vacuous_outside
+#print axioms ATI.Reconstruction.HistoricalReversal.Process.SourceClosure.no_max_without_coverage
+#print axioms ATI.Reconstruction.CommonFullAmount.expectedF_common
+#print axioms ATI.Reconstruction.HistoricalReversal.Process.PresentRound.PStar.t19_signal_fact
+#print axioms ATI.Reconstruction.HistoricalReversal.Process.PresentRound.PStar.t19_star_held
+#print axioms ATI.Reconstruction.HistoricalReversal.Process.PresentRound.PStar.SameQuantity.past_cancels
+#print axioms ATI.Reconstruction.HistoricalReversal.Process.PresentRound.PStar.SameQuantity.record_error_cancels
+#print axioms ATI.Reconstruction.HistoricalReversal.Process.PresentRound.PStar.SameQuantity.error_future_only
+#print axioms ATI.Reconstruction.HistoricalReversal.Process.PresentRound.PStar.SameQuantity.estimate_balanced_pos
+#print axioms ATI.Reconstruction.HistoricalReversal.Process.PresentRound.PStar.signal_paths
+#print axioms ATI.Reconstruction.HistoricalReversal.Process.OpenHistory.Identity.content_of_def
+#print axioms ATI.Reconstruction.HistoricalReversal.Process.OpenHistory.Identity.match_iff_held
+#print axioms ATI.Reconstruction.PStarEndpointProof.informed_ge
+#print axioms ATI.Reconstruction.PStarEndpointProof.refine_gain_le_regret
+#print axioms ATI.Reconstruction.PStarEndpointProof.stop_if_cost_exceeds
+#print axioms ATI.FourScore.Signal.expected
+#print axioms ATI.FourScore.Signal.test_iff_three
+#print axioms ATI.FourScore.Signal.compatible
+#print axioms ATI.FourScore.Signal.seprob_iff
+#print axioms ATI.FourScore.Signal.seprob_expected
+#print axioms ATI.FourScore.Signal.max_fails_open
+#print axioms ATI.Reconstruction.ReflectionTower.sufficient_le_r0

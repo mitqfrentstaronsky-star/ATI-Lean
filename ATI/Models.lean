@@ -1,10 +1,7 @@
-import ATI.Dominance
-import ATI.Reflection
 import ATI.Calling
 import ATI.Coverage
 import ATI.TargetHistory
 import ATI.Interaction
-import ATI.FiniteClosure
 
 /-!
 Constructive witnesses and regression tests for phase 2, not a model of all ATI.
@@ -76,65 +73,6 @@ theorem overlapping_cover_counts_events_once :
     Magnitude.total natCarrier id
       (Coverage.coveredHistory [4, 7] [true, false] (fun _ _ => true)) = 11 := rfl
 
-inductive ControlState where
-  | ready
-  | externallyBlocked
-  | noSelection
-  deriving DecidableEq
-
-def controller : Dominance.Frame ControlState Bool Bool where
-  represented := fun _ _ => True
-  models := fun _ _ => True
-  evaluates := fun _ _ => True
-  causallyDirects := fun _ _ => True
-  independent := fun _ _ => True
-  selected := fun x => match x with
-    | .ready => some true
-    | .externallyBlocked => some true
-    | .noSelection => none
-  policyFaithful := fun _ p a => p = a
-
-def executed (x : ControlState) (a : Bool) : Prop := x = .ready ∧ a = true
-
-theorem effective_root_witness : Dominance.Root controller .ready true :=
-  ⟨⟨True.intro, True.intro, True.intro, True.intro, true, rfl, rfl⟩, True.intro⟩
-
-theorem representation_with_no_selection_is_not_purpose :
-    controller.represented .noSelection true ∧
-    ¬ ∃ p, Dominance.Purpose controller .noSelection p := by
-  exact ⟨True.intro, Dominance.no_selection_no_purpose controller .noSelection rfl⟩
-
-theorem external_block_does_not_erase_formed_purpose :
-    Dominance.Purpose controller .externallyBlocked true ∧
-    ¬ ∃ a, executed .externallyBlocked a := by
-  constructor
-  · exact ⟨True.intro, True.intro, True.intro, True.intro, true, rfl, rfl⟩
-  · intro h
-    obtain ⟨_, h, _⟩ := h
-    cases h
-
-theorem controller_conflict : Dominance.Incompatible controller .ready true false := by
-  intro a h
-  have bad : true = false := h.1.trans h.2.symm
-  cases bad
-
-theorem conflicting_controller_root_is_not_effective :
-    ¬ Dominance.Root controller .ready false := by
-  intro h
-  exact Dominance.incompatible_roots_excluded controller .ready true false
-    controller_conflict ⟨effective_root_witness, h⟩
-
-/-- T19 uptake remains supplied, even when the constitutive interface is discharged. -/
-def controllerT19 : T19Interface (Dominance.signature controller) where
-  star := true
-  eligible := fun x => x = .ready
-  establishes := by intro x hx; subst x; exact effective_root_witness
-
-theorem refined_interface_excludes_rival :
-    ¬ (Dominance.signature controller).root .ready false := by
-  exact eligible_excludes_incompatible_root (Dominance.constitutiveLaws controller)
-    controllerT19 .ready false rfl controller_conflict
-
 def calling : Calling.Frame Bool Bool where
   represented := fun _ _ => True
   root := fun _ p => p = true
@@ -204,30 +142,5 @@ theorem ontic_does_not_force_relational : Interaction.ExO () ∧ ¬ Interaction.
   · intro h
     obtain ⟨e, _⟩ := h
     cases e
-
-/-- Nonempty end-to-end closure through an IDP, with two positive events. -/
-theorem finite_closure_example :
-    Magnitude.total natCarrier (fun (_ : Nat) => 1)
-      (Coverage.coveredHistory (FiniteClosure.historyPrefix id 2) [true] (fun r _ => r)) =
-      Magnitude.cumulative natCarrier (fun _ => 1) 2 ∧
-    ∀ k, k ≤ 2 → Magnitude.LE natCarrier
-      (Magnitude.total natCarrier (fun (_ : Nat) => 1) (FiniteClosure.historyPrefix id k))
-      (Magnitude.total natCarrier (fun (_ : Nat) => 1)
-        (Coverage.coveredHistory (FiniteClosure.historyPrefix id 2) [true] (fun r _ => r))) := by
-  apply FiniteClosure.successful_root_history_closure natCarrier (fun (_ : Nat) => 1) id 2
-    (positive := by intros; change 0 < 1; decide)
-    (F := calling) (x := true)
-    (governs := fun _ _ => True) (realized := fun r _ => r = true)
-    (successful := fun r => r = true)
-  · intros
-    exact ⟨false, failed_instrumental_target_still_supported.1, True.intro⟩
-  · intros; trivial
-  · intro r hr; exact hr
-  · intro r e hr _ _; exact hr
-  · intro r hr
-    change r = true at hr
-    subst r
-    exact List.mem_cons_self
-  · intro r e hr; exact hr
 
 end ATI.Models

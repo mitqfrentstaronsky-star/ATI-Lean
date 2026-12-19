@@ -63,7 +63,7 @@ Steps.
 Results listed in earlier versions of this header (`EF_max`,
 `jointEq_exists`, `Jm_existsUnique`, `EFD_max`, `jointEqD_exists`,
 `sysSol_unique`, `EF_of_mechGoverned`, …) were removed from this file in the
-2026-12-05 cleanup; see `Historical/2026-12-05/backups`. -/
+2026-12-05 cleanup. -/
 
 namespace ATI.Reconstruction.EvalFixedPoint
 

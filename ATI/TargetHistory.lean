@@ -82,12 +82,12 @@ noncomputable def outcome (H : Frame Index Point Goal) (p : Goal) : Quantity.Out
 theorem possible_outcome (H : Frame Index Point Goal) (p : Goal) (hp : Possible H p) :
     outcome H p = .succeeded := by
   unfold outcome
-  exact if_pos hp
+  exact ite_eq_left hp
 
 theorem impossible_outcome (H : Frame Index Point Goal) (p : Goal) (hp : Impossible H p) :
     outcome H p = .failed := by
   unfold outcome
-  exact if_neg ((impossible_iff_not_possible H p).1 hp)
+  exact ite_eq_right ((impossible_iff_not_possible H p).1 hp)
 
 noncomputable def Q {V : Type z} {Event : Type k} (C : Magnitude.Carrier V)
     (weight : Event → V) (H : Frame Index Point Goal) (p : Goal) (window : List Event) : V :=

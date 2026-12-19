@@ -1,16 +1,15 @@
 import ATI.Reconstruction.ContentReflection
 
-/-!
-Finite T19 under the author's clarified independent normative source:
-the highest root-possibility norm, the D7/D16 rule requiring achievement of all
-factually possible historical roots (including future-held roots), conjunction,
-and equivalent substitution. No M-content is a premise of this derivation system.
+/-! # T19 的规范来源｜先证明应当实现什么
 
-Finiteness of the root family and universe window is author-confirmed. Physical
-history, first-achievement, endpoint manifestation, target representation, and
-completed reflective uptake remain explicit interfaces. This file does not prove
-that every real agent instantiates those interfaces or that capacity entails uptake.
--/
+① highest 以 D16 的最高根目的规范为起点。possibleRoot 处理适用窗口内
+符合条件的历史根目的，包括后来才持有的根目的。规范来源见 SourceRules。
+② 在相容性与合取规则下，把各项实现义务合并。equivalent 允许按内容等价替换。
+③ derive_universe_closure 用历史闭合与有限计量把合取内容换成达到全量。
+derivation_sound 把这条推导解释为应当命题。T19Chain.t19_ought_full_amount 汇合两步。
+
+这一步尚未比较手段。主体实际推出并接纳结论成为根目的 P*，另需 D16(ii)
+对应的生成规则和时序对齐。前瞻问题在 ATIT19EstimateFix 中单独处理。 -/
 namespace ATI.Reconstruction.T19
 universe u v i j e m
 

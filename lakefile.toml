@@ -1,6 +1,6 @@
 name = "ati"
 version = "0.1.0"
-defaultTargets = ["ATI"]
+defaultTargets = ["ATI", "V3", "T19", "PaperBridge", "RepositoryAudits"]
 
 [[require]]
 name = "mathlib"
@@ -9,3 +9,72 @@ rev = "300d0e535721bc098547106fc297d8ba2a63f6bb"
 
 [[lean_lib]]
 name = "ATI"
+
+globs = ["ATI", "ATI.+"]
+
+[[lean_lib]]
+name = "V3"
+globs = ["V3.+"]
+
+[[lean_lib]]
+name = "T19"
+roots = [
+  "ConditionalT19",
+  "DecisionScope",
+  "DirectRoute",
+  "EmpiricalAudit",
+  "FinalAssembly",
+  "FinalBattle",
+  "FiniteAudit",
+  "FoldAudit",
+  "FoldReduction",
+  "JournalBoundary",
+  "MaxReader",
+  "ModelDeps",
+  "ModelScopeAudit",
+  "PhysicalRound",
+  "RefusalBoundary",
+  "RootReflection",
+  "SourceClosure",
+  "T19BalancedPositive",
+  "T19CertificateLocal",
+  "T19ComparisonPaths",
+  "T19Compatibility",
+  "T19ConcreteBridge",
+  "T19Dependencies",
+  "T19FailureExample",
+  "T19FiniteAssembly",
+  "T19FiniteFrontier",
+  "T19OpenHistory",
+  "T19OutcomeBridge",
+  "T19PStarAudit",
+  "T19PStarDecision",
+  "T19PStarExample",
+  "T19PStarProcess",
+  "T19PStarReadout",
+  "T19PastError",
+  "T19Prefix",
+  "T19PrefixDependencies",
+  "T19PresentAssembly",
+  "T19PresentRound",
+  "T19PresentWindow",
+  "T19Replay",
+  "T19Revision",
+  "T19RevisionIff",
+  "T19SEProb",
+  "T19SameQuantity",
+  "T19ScopeBoundary",
+  "T19ScopeBridge",
+  "T19SignalAudit",
+  "T19SignalBalance",
+  "T19SignalDecision",
+  "T19TargetIdentity",
+  "WindowRatchet"
+]
+
+[[lean_lib]]
+name = "PaperBridge"
+
+[[lean_lib]]
+name = "RepositoryAudits"
+roots = ["Audit", "ReconstructionAudit"]

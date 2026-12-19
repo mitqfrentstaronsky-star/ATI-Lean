@@ -1,0 +1,31 @@
+open Lean
+set_option maxHeartbeats 0 in
+run_cmd do
+  let env ← getEnv
+  let mods := (← IO.FS.readFile ".lake/verification/modules.txt").splitOn "\n"
+  let mut count := 0
+  let mut nmods := 0
+  for m in env.header.moduleNames, d in env.header.moduleData do
+    if !mods.contains m.toString then continue
+    nmods := nmods+1
+    logInfo s!"MODULE {m}"
+    for name in d.constNames do
+      let some info := env.find? name | throwError m!"unresolved {name} in {m}"
+      let kind := match info with
+        | .thmInfo _ => "theorem"
+        | .axiomInfo _ => "axiom"
+        | .inductInfo _ => "type"
+        | .defnInfo _ => "def"
+        | _ => "other"
+      if kind == "axiom" then throwError m!"local axiom {name}"
+      if kind == "theorem" then
+        count := count+1
+        let deps ← Lean.collectAxioms name
+        for a in deps do
+          if !([``propext,``Classical.choice,``Quot.sound].contains a) then
+            throwError m!"unapproved axiom {a} in {name}"
+        logInfo s!"DECL|{m}|{name}|{kind}|{deps}"
+      else if kind != "other" then
+        logInfo s!"DECL|{m}|{name}|{kind}|"
+  if nmods != mods.length then throwError m!"missing imports {nmods}/{mods.length}"
+  logInfo s!"AXIOMS PASS {count} theorem declarations across {nmods} modules"

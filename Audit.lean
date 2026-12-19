@@ -1,24 +1,16 @@
-import ATI
-import ATI.Legacy
+import ATI.Models
 
--- All retained legacy-source theorems; old audit preserved in Historical.
+-- The pre-reconstruction controller and root-only closure are outside this build.
+#check_failure ATI.T19Interface
+#check_failure ATI.Dominance.Frame
+#check_failure ATI.FiniteClosure.successful_root_history_closure
+
 #print axioms ATI.Calling.supported_has_finite_root_chain
 #print axioms ATI.Calling.rootless_configuration_has_no_support
 #print axioms ATI.Calling.closed_gate_deactivates
 #print axioms ATI.Calling.failed_target_keeps_authorized_status
 #print axioms ATI.Coverage.complete_cover_preserves_history
 #print axioms ATI.Coverage.complete_cover_preserves_total
-#print axioms ATI.Dominance.purpose_requires_faithful_selection
-#print axioms ATI.Dominance.incompatible_fidelity_impossible
-#print axioms ATI.Dominance.constitutiveLaws
-#print axioms ATI.Dominance.no_selection_no_purpose
-#print axioms ATI.Dominance.missing_model_excludes_purpose
-#print axioms ATI.Dominance.missing_evaluation_excludes_purpose
-#print axioms ATI.Dominance.missing_direction_excludes_purpose
-#print axioms ATI.Dominance.selected_unfaithful_excludes_purpose
-#print axioms ATI.Dominance.incompatible_roots_excluded
-#print axioms ATI.FiniteClosure.prefix_total
-#print axioms ATI.FiniteClosure.successful_root_history_closure
 #print axioms ATI.Interaction.overlap_symmetric
 #print axioms ATI.Interaction.actual_endpoints_do_not_overlap
 #print axioms ATI.Interaction.relational_level_implies_ontic_level
@@ -57,25 +49,12 @@ import ATI.Legacy
 #print axioms ATI.Models.failed_purpose_does_not_erase_seven_units
 #print axioms ATI.Models.successful_history_counts_seven_units
 #print axioms ATI.Models.overlapping_cover_counts_events_once
-#print axioms ATI.Models.effective_root_witness
-#print axioms ATI.Models.representation_with_no_selection_is_not_purpose
-#print axioms ATI.Models.external_block_does_not_erase_formed_purpose
-#print axioms ATI.Models.controller_conflict
-#print axioms ATI.Models.conflicting_controller_root_is_not_effective
-#print axioms ATI.Models.refined_interface_excludes_rival
 #print axioms ATI.Models.failed_instrumental_target_still_supported
 #print axioms ATI.Models.inactive_gate_has_no_local_authority
 #print axioms ATI.Models.rootless_cycle_has_no_supported_purpose
 #print axioms ATI.Models.false_target_never_reached
 #print axioms ATI.Models.impossible_idp_with_nonzero_physical_history
 #print axioms ATI.Models.ontic_does_not_force_relational
-#print axioms ATI.Models.finite_closure_example
-#print axioms ATI.no_purpose_without_fidelity
-#print axioms ATI.represented_without_fidelity_is_not_purpose
-#print axioms ATI.incompatible_purposes_cannot_cohold
-#print axioms ATI.incompatible_roots_cannot_cohold
-#print axioms ATI.root_excludes_incompatible_root
-#print axioms ATI.no_fidelity_means_no_purpose_bearing
 #print axioms ATI.Quantity.failure_zero
 #print axioms ATI.Quantity.success_full_history
 #print axioms ATI.Quantity.accounting_unique
@@ -84,15 +63,6 @@ import ATI.Legacy
 #print axioms ATI.Quantity.failed_prefix_always_zero
 #print axioms ATI.Quantity.successful_finite_window_strict
 #print axioms ATI.Quantity.successful_accounting_partition
-#print axioms ATI.eligible_excludes_incompatible_root
-#print axioms ATI.no_conflicting_root_configuration
-#print axioms ATI.eligible_has_effective_star
-#print axioms ATI.eligible_preserved_on_reach
-#print axioms ATI.star_preserved_on_reach
-#print axioms ATI.star_absence_excludes_eligibility
-#print axioms ATI.RootCoverage.governed_event_reaches_root
-#print axioms ATI.RootCoverage.successful_roots_cover
-#print axioms ATI.RootCoverage.root_cover_preserves_total
 #print axioms ATI.TargetHistory.impossible_iff_not_possible
 #print axioms ATI.TargetHistory.achieved_is_possible
 #print axioms ATI.TargetHistory.actual_target_is_achieved

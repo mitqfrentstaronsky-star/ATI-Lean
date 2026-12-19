@@ -1,0 +1,20 @@
+import V3.T19Realization
+#print axioms ATI.Reconstruction.HistoricalReversal.Process.Realization.order
+#print axioms ATI.Reconstruction.HistoricalReversal.Process.Realization.same
+#print axioms ATI.Reconstruction.HistoricalReversal.Process.Realization.restored
+#print axioms ATI.Reconstruction.HistoricalReversal.Process.Realization.factorization
+#print axioms ATI.Reconstruction.HistoricalReversal.Process.Realization.unique_on_range
+#print axioms ATI.Reconstruction.HistoricalReversal.Process.Realization.recovered_tests
+#print axioms ATI.Reconstruction.HistoricalReversal.Process.Realization.progress_iff
+#print axioms ATI.Reconstruction.HistoricalReversal.Process.Realization.profile_iff
+#print axioms ATI.Reconstruction.HistoricalReversal.Process.Realization.factual_judge
+#print axioms ATI.Reconstruction.HistoricalReversal.Process.Realization.self_realization
+#print axioms ATI.Reconstruction.HistoricalReversal.Process.Realization.boolean_loss
+#print axioms ATI.Reconstruction.HistoricalReversal.Process.Realization.change
+#print axioms ATI.Reconstruction.HistoricalReversal.Process.Realization.extension
+#print axioms ATI.Reconstruction.HistoricalReversal.Process.Realization.restrict
+#print axioms ATI.Reconstruction.HistoricalReversal.Process.Realization.unique_direction
+#print axioms ATI.Reconstruction.HistoricalReversal.Process.Realization.projected
+#print axioms ATI.Reconstruction.HistoricalReversal.Process.Realization.generated_self
+#print axioms ATI.Reconstruction.HistoricalReversal.Process.Realization.actual
+#print axioms ATI.Reconstruction.HistoricalReversal.Process.Realization.same_judge_iff

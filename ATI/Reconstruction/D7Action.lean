@@ -1,15 +1,12 @@
 import ATI.Reconstruction.Facts
 import ATI.Reconstruction.TargetContentAudit
 
-/-! D7 at one represented decision. `Respects` records only D7(a)'s necessary
-condition; `PurposeDominance` also records the revised D7 target-directed
-selection constraint. No numeric ordering, O5, or maximization principle is
-built into D7. Condition C must be justified as a prerequisite of the target;
-its converse is NOT assumed. Representations live in the decision record, not
-in a space of real worlds. Physical execution can differ from selection.
-This is an operational interface, not a proof that arbitrary physical systems
-instantiate L-DEFR. Conditional delegated dominance is outside this fragment.
--/
+/-! # D7 的局部约束
+
+Respects 只记录必要条件。PurposeDominance 另接收推进关系 advances，
+排除被严格推进的手段。这个接口把选择和执行结果分开，单次满足约束
+不证明该目的实际参与了决策。V3 用 G(score(x)) 表示对规则的调用，
+并由 governs 要求输出得分最高。预期意义量最大化仍需消元与覆盖。 -/
 namespace ATI.Reconstruction.D7Action
 universe u v i j a o
 
